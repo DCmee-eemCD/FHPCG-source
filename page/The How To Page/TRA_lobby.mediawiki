@@ -1,11 +1,10 @@
 <div class="inter-content" style="display: flex; flex-direction: column; gap: 12px; max-width: 100%;"><div class="inter-content" style="display: flex; flex-direction: column; gap: 12px; max-width: 100%;">
-=== This page have some tutorials that you may need! ===
+=== This page have some peak things! ===
 {{TheDocsWithNoGrp
-| t1 = <div class="fhp-entry-btn">[[TRA-001|TRA-001 ⋅ How to bypass firewall]]</div>
+| t1 = <div class="fhp-entry-btn">[[TRA-001|TRA-001 ⋅ How to bypass firewall [BOUNTY] ]]</div>
 | t2 = <div class="fhp-entry-btn">[[TRA-002|TRA-002 ⋅ How to paste texts on FlipClassroom]]</div>
 | t3 = <div class="fhp-entry-btn">[[TRA-003|TRA-003 ⋅ Azota cheat tool]]</div>
-| t4 = <div class="fhp-entry-btn">[[TRA-005|TRA-005 ⋅ Ultimate flipclassroom tool]]</div>
-| t5 = <div class="fhp-entry-btn">[[TRA-006|TRA-006 ⋅ TRA-001's patch]]</div>
+| t4 = <div class="fhp-entry-btn">[[TRA-005|TRA-005 ⋅ Ultimate flipclassroom tool [MAINTENANCE] ]]</div>
 }}
 
 {{Discord}}
