@@ -1,18 +1,13 @@
 = How to bypass firewall =
 
-<div style="border:2px solid #d9534f; border-radius:6px; padding:8px 12px; margin:8px 0;">
-'''⚠️ Thông báo:''' Bài hướng dẫn đang trong thời gian bảo trì đến hết tháng 11. Nội dung có thể thay đổi.
-</div>
 
 '''Hướng dẫn này giúp bạn:''' truy cập các trang/dịch vụ bị chặn bằng cách dùng config WARP kết hợp AmneziaWG (WireGuard có thêm lớp ngụy trang gói tin).
 
-'''Phù hợp khi:''' WARP/VPN thông thường bị chặn, không handshake được, hoặc không mở được web.
+'''Phù hợp khi:''' WARP/VPN thông thường bị chặn, không handshake được, hoặc không mở được web/game.
 
-----
+'''LƯU Ý:''' Hiện tại đã bị patch và đang được treo thưởng 100.000 VNĐ tại channel Bounty trên server Discord của wiki.
 
 == Cách 1: AmneziaWG + WARP config ==
-
-{{Tabs|Lưu ý|Cách này có thể không ổn định, tùy nhà mạng và thời điểm.}}
 
 === Bước 1: Tải và cài đặt AmneziaWG ===
 
@@ -79,11 +74,9 @@ H4   = 4
 
 [[File:ThienTaiiiff.png|center|thumb|428x428px|Thông số chuẩn trong phần edit tunnel]]
 
-=== Xử lý lỗi thường gặp ===
+=== Trong trường hợp không thể handshake ===
 
-* '''Không kết nối được / không handshake:''' kiểm tra lại 7 thông số ở Bước 4, sau đó thử Generate config mới.
-* '''Đã kết nối nhưng không vào được web:''' thử tắt rồi bật lại tunnel, hoặc chuyển sang Cách 2.
-* '''Lưu ý bảo mật:''' file <code>.conf</code> chứa khóa riêng (private key), đừng gửi cho người khác.
+* Hãy thử làm theo [[TRA-006]], nếu vẫn không hoạt động thì đó là vấn đề ở máy.
 
 ----
 
