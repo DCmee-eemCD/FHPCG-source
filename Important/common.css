@@ -572,6 +572,15 @@ ruby rt {
     filter: drop-shadow(0 0 8px rgba(255, 80, 117, 0.95));
 }
 
+/* Nút expand/collapse: cùng màu chữ */
+.mw-collapsible-toggle,
+.mw-collapsible-toggle .mw-collapsible-text {
+  color: inherit !important;
+}
+.mw-collapsible-toggle::after {
+  background-color: currentColor !important; /* mũi tên (mask) */
+}
+
 /* ==========================================================================
    15. NÚT TÊN TÀI LIỆU (button-style, click full vùng)
    ========================================================================== */
