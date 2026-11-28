@@ -2,7 +2,7 @@
 <div class="fhp-block-bg">[[File:Fhpc_pic 2.png.png|link=|alt=]]</div>
 <div class="fhp-block-content">
 <div class="fhp-hero-title">Welcome To FHP Colony Guide!</div>
-<div class="fhp-hero-version">Wiki version: Rel-0.4.0 • Discord Server: update 21</div>
+<div class="fhp-hero-version">Wiki version: Rel-0.4.8 • Discord Server: Update 22</div>
 <div class="fhp-hero-tagline">A guide for sorcerers in FHP Colony, made by '''F Colony Guider™'''!</div>
 <div class="fhp-hero-stats">We got {{NUMBEROFEDITS}} edits, {{NUMBEROFARTICLES}} articles, and {{NUMBEROFFILES}} files</div>
 <div class="fhp-hero-note">For mobile user: ts looks MUCH MUCH MUCH better on PC!</div>
@@ -18,7 +18,7 @@ MrL.png|'''Chú Thuật Sư'''|link=Chú Thuật Sư
 Fuhkunah.png|'''Chú Nguyền Sư'''|link=Chú Nguyền Sư
 JoGOAT.png|'''Barriers'''|link=Barriers
 TheHoSi.png|'''Chú Cụ'''|link=Chú Cụ
-Amen.gif|'''How to'''|link=The How To Page
+Amen.gif|'''Peak things'''|link=The Peak Page
 Scroll emoji.png|'''Wiki rules'''|link=Wiki Rules
 </gallery>
 </div>
@@ -90,31 +90,22 @@ Lore có thể giúp chúng ta tìm hiểu '''nhiều thứ''' về '''thế gi�
 <div class="fhp-logrow">
 <div class="fhp-block fhp-log">
 <div class="fhp-log-title">Wiki Update</div>
-== '''Rel 0.4.0'''  ==
-6/11/2026
- '''Content:'''
- Updated document:
- - [[TRA-006|TRA-006 ⋅ TRA-001's patch]] 
-
- New documents:
- - [[Chú Ngôn]]
+== '''Rel 0.4.8'''  ==
+28/11/2026
+ '''Bug:'''
+ Fixes "Chưa có tài liệu" didnt appear in some list
 
  '''Visual:'''
- - Updated Mainpage's layout
- - Decrease the gap between page and righttail
+ Turn the color of collapse/expand button in list from pink to white
+
 </div>
 <div class="fhp-block fhp-log">
 <div class="fhp-log-title">Server Update</div>
 
-== '''Update 21''' ==
-22/10/2026
- '''Server:'''
- - Đổi tên server thành '''FHPC Guide [OFFICAL RELEASE ERA]'''
+== '''Update 22''' ==
+14/11/2026
+ '''Channel:'''
+ - Thêm channel '''Bounty'''
 
- '''Nội dung:'''
- - Thay tên guidelines phù hợp cho các channel trong Wiki things
-
- - Tính năng:
- - Thêm hệ thống support ticket
 </div>
 </div>
