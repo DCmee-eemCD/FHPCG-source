@@ -1,0 +1,18 @@
+= How to bypass firewall (temp) =
+
+
+'''Hướng dẫn này giúp bạn:''' truy cập các trang/dịch vụ bị chặn bằng cách dùng Hotspot Shield.
+
+'''Phù hợp khi:''' WARP/VPN thông thường bị chặn, không handshake được, hoặc không mở được web/game.
+
+'''Lưu ý:''' Hiện tại đang chỉ mang tính chất thay thế tạm thời, rủi ro bị fix là cực cao và không có gì đảm bảo có thể hoạt động vĩnh viễn, đóng góp cách hiệu quả hơn tại channel bounty trên [https://discord.gg/5AeqceAJu2 server discord chính thức].
+
+== Chi tiết ==
+'''Tải Hotspot Shield và sử dụng.'''
+
+Hướng dẫn chi tiết tại [https://support.hotspotshield.com/en/windows-hotspot-shield/getting-started đây].
+
+[[File:Peak.png|center|thumb|969x969px]]
+
+
+{{Discord}}
