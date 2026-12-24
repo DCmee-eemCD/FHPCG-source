@@ -7,7 +7,7 @@
 * '''Phi thuật sư (non-sorcerer):''' Những người không có khả năng sử dụng chút thuật.
 * '''Chú Thuật Sư (Sorcerer):''' Những người tham gia quản lý/phục vụ tại FHP Colony. (đôi lúc trong tài liệu sẽ được gọi là "giáo viên" của các Chú Nguyền Sư)
 * '''Chú Nguyền Sư (Curse-user):''' Những người tham gia học tập/huấn luyện tại FHP Colony. (đôi lúc trong tài liệu sẽ được gọi là "học sinh" của các Chú Thuật Sư)
-* '''Nguyền Hồn (Cursed Spirit):''' Chú Nguyền Sư nhưng đặc biệt hơn hoặc những thực thể sinh ra từ cảm súc tiêu cực và nỗi oán hận của con người.
+* '''Nguyền Hồn/Chú Linh (Cursed Spirit):''' Chú Nguyền Sư nhưng đặc biệt hơn '''hoặc''' những thực thể sinh ra từ cảm súc tiêu cực và nỗi oán hận của con người.
 * '''Thức Thần (Shikigami):''' Thức Thần là những sinh vật quái dị có hình dáng tương tự chú linh được sử dụng bởi Chú thuật sư.
 * '''Chú Cụ (Cursed Tool):''' Các công cục mang thuật thức và chú lực được sử dụng để phục vụ cho các Chú thuật sư.
 * '''Chú Vật (Cursed Object):''' Đồ vật mang thuật thức/lời nguyền.
@@ -26,5 +26,5 @@
 * '''Barrier:''' BRE-xxx
 * '''Cursed Tool:''' CST-xxx
 * '''Cursed Object:''' CSO-xxx
-* '''Tutorial:''' TRA-xxx
+* '''Peak Docs:''' TRA-xxx
 </div>
