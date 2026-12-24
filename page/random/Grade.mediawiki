@@ -14,8 +14,8 @@ Các [[Chú Cụ|Chú Vật]] cũng được phân loại theo cấp độ của
 *'''Grade 1''': Dễ dàng đối phó, gần như không phải là một mối nguy.
 *'''Grade 3''': Không quá nguy hiểm nhưng cần cẩn thận. Nếu bạn có thái độ tốt, có thể yên tâm.
 *'''Semi-Grade 2''': ''Ở giữa '''Grade 3''' và '''Grade 2'''.''
-*'''Grade 2'''': Bắt đầu đáng chú ý, nên cẩn thận, có thể không dễ dàng đối phó.
-*'''Semi-Grade 1'''': ''Ở giữa '''Grade 2''' và '''Grade 1'''.''
-*'''Grade 1'''': Nguy hiểm, phải cẩn trọng, nên biết lượng sức. 
+*'''Grade 2''': Bắt đầu đáng chú ý, nên cẩn thận, có thể không dễ dàng đối phó.
+*'''Semi-Grade 1''': ''Ở giữa '''Grade 2''' và '''Grade 1'''.''
+*'''Grade 1''': Nguy hiểm, phải cẩn trọng, nên biết lượng sức. 
 *'''Special Grade'''': CỰC KỲ NGUY HIỂM, TUYỆT ĐỐI CẨN TRỌNG, không nên cố gắng đối phó nếu khả năng thành công dưới 90%.
 *''Wiki cũng sẽ có một số grade đặc biệt khác''
