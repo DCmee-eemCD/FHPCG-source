@@ -2,7 +2,7 @@
 <div class="fhp-block-bg">[[File:Fhpc_pic 2.png.png|link=|alt=]]</div>
 <div class="fhp-block-content">
 <div class="fhp-hero-title">Welcome To FHP Colony Guide!</div>
-<div class="fhp-hero-version">Wiki version: Rel-0.4.8 • Discord Server: Update 22</div>
+<div class="fhp-hero-version">Wiki version: Rel-0.5.1 • Discord Server: Update 22.1</div>
 <div class="fhp-hero-tagline">A guide for sorcerers in FHP Colony, made by '''F Colony Guider™'''!</div>
 <div class="fhp-hero-stats">We got {{NUMBEROFEDITS}} edits, {{NUMBEROFARTICLES}} articles, and {{NUMBEROFFILES}} files</div>
 <div class="fhp-hero-note">For mobile user: ts looks MUCH MUCH MUCH better on PC!</div>
@@ -27,7 +27,7 @@ Scroll emoji.png|'''Wiki rules'''|link=Wiki Rules
 <div class="inter-content">
 <div class="fhp-block fhp-note">
 <div class="fhp-note-title">LƯU Ý</div>
-* Tutor của wiki '''chỉ là tài liệu kĩ thuật''', làm theo với mục đích khai thác, trục lợi hay gian lận thì '''wiki sẽ không chịu trách nhiệm'''.
+* Peak docs của wiki '''chỉ là tài liệu kĩ thuật''', làm theo với mục đích khai thác, trục lợi hay gian lận thì '''wiki sẽ không chịu trách nhiệm'''.
 * Mọi nhân vật, sự kiện và địa điểm trong wiki là '''hư cấu''', nếu có sự tương đồng, đó có thể chỉ là '''trùng hợp''' hoặc '''lấy cảm hứng'''.
 * Wiki chỉ là một dự án của '''F Colony Guider™''' với mục đích '''giải trí''' và toàn bộ nội dung chỉ ở '''vũ trụ giả tưởng riêng''', '''không đại diện''' cho bất kỳ '''nhóm hay tổ chức nào'''.
 * Mọi nội dung đều được viết với góc nhìn '''khách quan''', không thể hiện quan điểm, phán xét hay bôi nhọ bất kỳ cá nhân hay tổ chức nào, nếu thấy có vấn đề/bị ảnh hưởng, hãy '''gửi ticket trong server Discord chính thức''' hoặc liên hệ '''fanpage Facebook chính thức''' của wiki.
@@ -90,22 +90,26 @@ Lore có thể giúp chúng ta tìm hiểu '''nhiều thứ''' về '''thế gi�
 <div class="fhp-logrow">
 <div class="fhp-block fhp-log">
 <div class="fhp-log-title">Wiki Update</div>
-== '''Rel 0.4.8'''  ==
-28/11/2026
- '''Bug:'''
- Fixes "Chưa có tài liệu" didnt appear in some list
-
- '''Visual:'''
- Turn the color of collapse/expand button in list from pink to white
+== '''Rel 0.5.1'''  ==
+25/12/2026
+ '''Content:'''
+ Document rewrite:
+ - Updated [[Fuhkunah]]
+ - Updated [[CSR-001]]
+ - Updated [[Wiki's Language]]
+ - Updated [[Grade]]
+ 
+ Navigation:
+ - Added [[Grade]]
 
 </div>
 <div class="fhp-block fhp-log">
 <div class="fhp-log-title">Server Update</div>
 
-== '''Update 22''' ==
+== '''Update 22.1''' ==
 14/11/2026
- '''Channel:'''
- - Thêm channel '''Bounty'''
+ '''Role:'''
+ - Changed @NOFICATION to @ANNOUNCMENT
 
 </div>
 </div>
