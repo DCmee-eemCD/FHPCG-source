@@ -19,12 +19,6 @@
 |cap-4 = 
 }}
 
--------------------------------
-
-
-<div class="inter-content">
-= <center><span style="text-align: center; font-weight: light bold; font-size: 200%; background: -webkit-linear-gradient(#FFFFFF, white); -webkit-background-clip: text;-webkit-text-fill-color: white;">Bonus</span></center> =
-
 
 <div style="text-align: center; margin: 20px 0;">
 <span style="display: inline-flex; align-items: center; width: 100%;">
