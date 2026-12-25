@@ -786,12 +786,16 @@ ruby rt {
 .fhp-block-nav .wikia-gallery-item .lightbox-caption {
     display: block !important;
     width: calc(var(--nav-img) + 40px) !important;
+    box-sizing: border-box !important;
     margin: 0 auto !important;
     padding: 0 !important;
     text-align: center !important;
     font-size: var(--nav-font) !important;
     line-height: 1.2 !important;
-    white-space: nowrap;
+
+    /* Tự xuống dòng khi tên quá dài */
+    white-space: normal !important;
+    overflow-wrap: break-word;
 }
 
 .fhp-block-nav .wikia-gallery-item .thumb,
