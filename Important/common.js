@@ -31,21 +31,21 @@ mw.hook( 'wikipage.content' ).add( function ( $content ) {
 
   function inject() {
     var wrap = document.querySelector('.page__right-rail > .right-rail-wrapper');
-    if (!wrap) return false;
-    if (!wrap.querySelector('.fhp-disclaimer')) {
-      var box = document.createElement('div');
-      box.className = 'fhp-disclaimer';
-      box.innerHTML = HTML;
-      wrap.insertBefore(box, wrap.firstChild);
-    }
-    return true;
+    if (!wrap) return;
+
+    var panel = wrap.firstElementChild;
+    if (!panel) return;
+    if (panel.querySelector(':scope > .fhp-disclaimer')) return;
+
+    var box = document.createElement('div');
+    box.className = 'fhp-disclaimer';
+    box.innerHTML = HTML;
+    panel.insertBefore(box, panel.firstChild);   /* vào TRONG module đầu */
   }
 
-  if (inject()) return;
-  /* rail có thể render muộn, đợi nó xuất hiện rồi dừng */
-  var obs = new MutationObserver(function () {
-    if (inject()) obs.disconnect();
-  });
+  inject();
+  /* rail load muộn hoặc tự vẽ lại thì chèn lại, sau 10 giây thì dừng */
+  var obs = new MutationObserver(inject);
   obs.observe(document.body, { childList: true, subtree: true });
   setTimeout(function () { obs.disconnect(); }, 10000);
 })();
