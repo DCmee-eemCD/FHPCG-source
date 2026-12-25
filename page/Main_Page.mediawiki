@@ -15,7 +15,7 @@
 <div class="fhp-custom-gallery">
 <gallery position="center" captionalign="center" navigation="true" captiontextcolor="#121214" bordercolor="transparent" captionposition="below" orientation="none" widths="300">
 MrL.png|'''Chú Thuật Sư'''|link=Chú Thuật Sư
-Fuhkunah.png|'''Chú Nguyền Sư'''|link=Chú Nguyền Sư
+Fuhkunah.png|'''Chú Nguyền Sư, Chú Linh và Thức Thần'''|link=Chú Nguyền Sư
 JoGOAT.png|'''Barriers'''|link=Barriers
 TheHoSi.png|'''Chú Cụ'''|link=Chú Cụ
 Amen.gif|'''Peak things'''|link=The Peak Page
