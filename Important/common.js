@@ -18,3 +18,34 @@ mw.hook( 'wikipage.content' ).add( function ( $content ) {
 	check();
 	$( window ).on( 'load', check ); // đo lại khi font đã tải xong
 } );
+
+/* Ghi chú LƯU Ý ở đầu right rail (có chữ in đậm) */
+(function () {
+  var HTML =
+    '<b>LƯU Ý:</b><ul>' +
+    '<li><b>Peak docs</b> của wiki chỉ là tài liệu kĩ thuật, làm theo với mục đích khai thác, trục lợi hay gian lận thì <b>wiki sẽ không chịu trách nhiệm</b>.</li>' +
+    '<li>Wiki chỉ là một dự án của <b>F Colony Guider™</b> với mục đích giải trí và toàn bộ nội dung chỉ ở <b>vũ trụ giả tưởng riêng</b>, không đại diện cho bất kỳ nhóm hay tổ chức nào.</li>' +
+    '<li>Mọi nhân vật, sự kiện và địa điểm trong wiki là <b>hư cấu</b>, nếu có sự tương đồng, đó có thể chỉ là trùng hợp hoặc lấy cảm hứng.</li>' +
+    '<li>Mọi nội dung đều được viết với <b>góc nhìn khách quan</b>, không thể hiện quan điểm, phán xét hay bôi nhọ bất kỳ cá nhân hay tổ chức nào, nếu thấy có vấn đề/bị ảnh hưởng, hãy gửi ticket trong server Discord chính thức hoặc liên hệ fanpage Facebook chính thức của wiki.</li>' +
+    '</ul>';
+
+  function inject() {
+    var wrap = document.querySelector('.page__right-rail > .right-rail-wrapper');
+    if (!wrap) return false;
+    if (!wrap.querySelector('.fhp-disclaimer')) {
+      var box = document.createElement('div');
+      box.className = 'fhp-disclaimer';
+      box.innerHTML = HTML;
+      wrap.insertBefore(box, wrap.firstChild);
+    }
+    return true;
+  }
+
+  if (inject()) return;
+  /* rail có thể render muộn, đợi nó xuất hiện rồi dừng */
+  var obs = new MutationObserver(function () {
+    if (inject()) obs.disconnect();
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+  setTimeout(function () { obs.disconnect(); }, 10000);
+})();
