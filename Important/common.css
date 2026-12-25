@@ -1256,12 +1256,8 @@ ruby rt {
    20. RIGHT RAIL
    ========================================================================== */
 
-/* Ghi chú cố định ở đầu rail (chữ thuần, CSS only).
-   \0000a0 = dấu cách cứng, vì Fandom cắt dấu cách sau dấu phẩy trong content. */
-.page__right-rail > .right-rail-wrapper > :first-child::before {
-    content: "LƯU Ý:\A • Tutor của wiki chỉ là tài liệu kĩ thuật,\0000a0làm theo với mục đích khai thác,\0000a0trục lợi hay gian lận thì wiki sẽ không chịu trách nhiệm.\A • Wiki chỉ là một dự án của F Colony Guider™ với mục đích giải trí và toàn bộ nội dung chỉ ở vũ trụ giả tưởng riêng,\0000a0không đại diện cho bất kỳ nhóm hay tổ chức nào.\A • Mọi nhân vật,\0000a0sự kiện và địa điểm trong wiki là hư cấu,\0000a0nếu có sự tương đồng,\0000a0đó có thể chỉ là trùng hợp hoặc lấy cảm hứng.\A • Mọi nội dung đều được viết với góc nhìn khách quan,\0000a0không thể hiện quan điểm,\0000a0phán xét hay bôi nhọ bất kỳ cá nhân hay tổ chức nào,\0000a0nếu thấy có vấn đề/bị ảnh hưởng,\0000a0hãy gửi ticket trong server Discord chính thức hoặc liên hệ fanpage Facebook chính thức của wiki.";
-    display: block;
-    white-space: pre-wrap;
+/* Ghi chú cố định ở đầu rail (JS chèn vào, xem common.js) */
+.fhp-disclaimer {
     font-family: var(--font-body);
     font-size: 15px;
     line-height: 1.5;
@@ -1270,10 +1266,14 @@ ruby rt {
     word-spacing: 0.15em;
     letter-spacing: 0.01em;
     font-kerning: none;
-    padding-bottom: 14px;                               /* chữ -> đường kẻ */
-    margin-bottom: 16px;                                /* đường kẻ -> module bên dưới */
-    border-bottom: 1px solid rgba(231, 230, 221, 0.2);  /* đường kẻ mỏng */
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(231, 230, 221, 0.2);
 }
+.fhp-disclaimer ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.fhp-disclaimer li { margin: 0; padding: 0; }
+.fhp-disclaimer li::before { content: "•\0000a0"; }
+.fhp-disclaimer b { font-weight: 700; color: #fff; }
 
 /* Rộng thêm 1/4 (310px -> 388px), chỉ khi rail đang mở */
 .page__right-rail:not(.is-rail-hidden) {
