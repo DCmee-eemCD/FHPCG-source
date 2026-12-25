@@ -1256,14 +1256,15 @@ ruby rt {
    20. RIGHT RAIL
    ========================================================================== */
 
-/* Ghi chú cố định ở đầu rail (JS chèn vào, xem common.js) */
+.fhp-disclaimer,
+.fhp-disclaimer * {
+    text-align: left !important;
+}
 .fhp-disclaimer {
     font-family: var(--font-body);
     font-size: 15px;
     line-height: 1.5;
-    text-align: left;
     color: var(--text-main);
-    word-spacing: 0.15em;
     letter-spacing: 0.01em;
     font-kerning: none;
     padding-bottom: 14px;
@@ -1271,7 +1272,12 @@ ruby rt {
     border-bottom: 1px solid rgba(231, 230, 221, 0.2);
 }
 .fhp-disclaimer ul { list-style: none; margin: 6px 0 0; padding: 0; }
-.fhp-disclaimer li { margin: 0; padding: 0; }
+.fhp-disclaimer li {
+    margin: 0;
+    padding-left: 0.9em;   /* dòng xuống hàng thụt vào cho thẳng */
+    text-indent: -0.9em;   /* riêng dòng đầu kéo ngược ra để chứa dấu • */
+    word-spacing: normal;
+}
 .fhp-disclaimer li::before { content: "•\0000a0"; }
 .fhp-disclaimer b { font-weight: 700; color: #fff; }
 
