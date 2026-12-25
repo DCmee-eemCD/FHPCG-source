@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 /* ==========================================================================
-   COMMON.CSS BY EUPHAUSIA SUPERBA, C. E. SHANNON & GEM DɛN — refactored
+   COMMON.CSS BY EUPHAUSIA SUPERBA, C. E. SHANNON & GEM DɛN — refactored v4
 
    MỤC LỤC
     0. Root variables
@@ -437,7 +437,7 @@ ruby rt {
     border-color: var(--accent) !important;
 }
 
-/* --- 10.2 Nút "Create Page" (hình chữ nhật) --- */
+/* --- 10.1 Nút "Create Page" (hình chữ nhật) --- */
 .fhp-create-btn {
     display: inline-block;
     padding: 6px 14px;
@@ -532,7 +532,7 @@ ruby rt {
     float: right !important;
     font-size: 0 !important;
     line-height: 0 !important;
-    color: transparent !important;
+    color: inherit !important;            /* cùng màu chữ chỗ chứa nút */
     cursor: pointer !important;
     user-select: none;
     padding: 0 !important;
@@ -546,15 +546,21 @@ ruby rt {
     color: transparent !important;
 }
 
+/* giữ chữ của nút theo màu chữ */
+.mw-collapsible-toggle .mw-collapsible-text {
+    color: inherit !important;
+}
+
 /* Mũi tên: đang MỞ = xoay 180° (chỉ lên) */
 .mw-collapsible-toggle::after {
     content: '';
     display: inline-block;
     width: 26px;
     height: 26px;
-    background-color: var(--accent);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E") no-repeat center / contain;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E") no-repeat center / contain;
+    background-color: currentColor !important;
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E");
+    -webkit-mask: var(--arrow) no-repeat center / contain;
+    mask: var(--arrow) no-repeat center / contain;
     filter: drop-shadow(0 0 4px rgba(237, 55, 97, 0.6));
     transform: rotate(180deg);
     transform-origin: center center;
@@ -568,17 +574,7 @@ ruby rt {
 }
 
 .mw-collapsible-toggle:hover::after {
-    background-color: var(--accent-hover);
     filter: drop-shadow(0 0 8px rgba(255, 80, 117, 0.95));
-}
-
-/* Nút expand/collapse: cùng màu chữ */
-.mw-collapsible-toggle,
-.mw-collapsible-toggle .mw-collapsible-text {
-  color: inherit !important;
-}
-.mw-collapsible-toggle::after {
-  background-color: currentColor !important; /* mũi tên (mask) */
 }
 
 /* ==========================================================================
@@ -683,11 +679,6 @@ ruby rt {
     margin-bottom: 22px;
 }
 
-/* Navigation: padding rộng hơn để chữ không sát viền */
-.fhp-block-nav {
-    padding: 18px 20px 10px 20px;
-}
-
 /* Canon: viền trắng giữ nguyên, lòng đen trong suốt, padding ngang rộng hơn (tăng thì thẻ nhỏ lại) */
 .fhp-block-canon {
     padding: 18px 32px 10px 32px;
@@ -764,6 +755,7 @@ ruby rt {
 /* --- 18.4 Gallery trong khối Navigation: 2 nút/hàng ---
    Chỉnh ở 4 biến bên dưới (không cần sửa chỗ khác). Khung = ảnh + 40px, chiều cao khung = ảnh + 20px. */
 .fhp-block-nav {
+    padding: 18px 20px 10px 20px;   /* chữ không sát viền */
     --nav-img: 190px;      /* cỡ ảnh */
     --nav-gap-y: 28px;     /* khoảng cách dọc giữa các hàng */
     --nav-gap-x: 40px;     /* khoảng cách ngang: mỗi bên của khung (giữa 2 cột = gấp đôi, 80px) */
@@ -1100,27 +1092,20 @@ ruby rt {
     margin-right: 6px;
     vertical-align: -0.15em;
     background-color: var(--accent);
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    -webkit-mask-size: contain;
-    mask-repeat: no-repeat;
-    mask-position: center;
-    mask-size: contain;
+    -webkit-mask: var(--icon) no-repeat center / contain;
+    mask: var(--icon) no-repeat center / contain;
 }
 
 .mw-parser-output .bi-discord {
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612'/%3E%3C/svg%3E");
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612'/%3E%3C/svg%3E");
 }
 
 .mw-parser-output .bi-youtube {
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z'/%3E%3C/svg%3E");
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z'/%3E%3C/svg%3E");
 }
 
 .mw-parser-output .bi-facebook {
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951'/%3E%3C/svg%3E");
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951'/%3E%3C/svg%3E");
 }
 
 /* ==========================================================================
@@ -1156,19 +1141,21 @@ ruby rt {
     color: #000000;
 }
 
-/* Lưới nút: tối đa 4 nút/hàng, hàng thiếu nút tự căn giữa */
+/* Lưới nút: tối đa 3 nút/hàng, hàng thiếu nút tự căn giữa.
+   To/nhỏ nút: chỉnh --char-w */
 .fhp-cat-grid {
     --gap-x: 60px;
+    --char-w: 230px;                  /* bề ngang 1 nút */
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 50px var(--gap-x);
     margin: 0 auto 18px auto;
-    max-width: 88%;
+    max-width: calc(3 * var(--char-w) + 2 * var(--gap-x));
 }
 
 .fhp-cat-grid > .fhp-char {
-    flex: 0 0 calc((100% - 3 * var(--gap-x)) / 4);   /* 4 nút/hàng */
+    flex: 0 0 calc((100% - 2 * var(--gap-x)) / 3);   /* 3 nút/hàng */
     min-width: 0;
 }
 
@@ -1205,11 +1192,11 @@ ruby rt {
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
 }
 
-.fhp-char:hover + .fhp-char:not(:nth-child(4n+1)) {
+.fhp-char:hover + .fhp-char:not(:nth-child(3n+1)) {
     transform: translateX(12px);
 }
 
-.fhp-char:not(:nth-child(4n)):has(+ .fhp-char:hover) {
+.fhp-char:not(:nth-child(3n)):has(+ .fhp-char:hover) {
     transform: translateX(-12px);
 }
 
@@ -1229,7 +1216,7 @@ ruby rt {
     padding: 8px 6px;
     text-align: center;
     font-family: var(--font-jjk);
-    font-size: 20px;
+    font-size: 30px;
     line-height: 1.2;
 }
 
@@ -1256,6 +1243,7 @@ ruby rt {
    20. RIGHT RAIL
    ========================================================================== */
 
+/* Ghi chú LƯU Ý (common.js chèn vào) */
 .fhp-disclaimer,
 .fhp-disclaimer * {
     text-align: left !important;
@@ -1285,18 +1273,15 @@ ruby rt {
 .page__right-rail:not(.is-rail-hidden) {
     width: 388px !important;
     flex: 0 0 388px !important;
+    margin-left: 10px !important;   /* khe hở với khung bài viết */
+    padding-left: 0 !important;
 }
 
 .page__right-rail:not(.is-rail-hidden) .right-rail-wrapper {
     width: 100% !important;
 }
 
-/* cột phải cách khung bài viết đúng 3px */
-.page__right-rail:not(.is-rail-hidden) {
-    margin-left: 10px !important;   /* đổi số này để chỉnh khe hở */
-    padding-left: 0 !important;
-}
-
+/* bỏ khoảng trống mặc định giữa bài viết và cột phải */
 .page__main {
     margin-right: 0 !important;
 }
@@ -1504,8 +1489,8 @@ ruby rt {
     .fhp-cat-grid > .fhp-char { flex-basis: calc((100% - var(--gap-x)) / 2); }
     .fhp-cat-label { font-size: 22px; padding: 4px 18px; }
 
-    .fhp-char:hover + .fhp-char:not(:nth-child(4n+1)) { transform: none; }
-    .fhp-char:not(:nth-child(4n)):has(+ .fhp-char:hover) { transform: none; }
+    .fhp-char:hover + .fhp-char:not(:nth-child(3n+1)) { transform: none; }
+    .fhp-char:not(:nth-child(3n)):has(+ .fhp-char:hover) { transform: none; }
     .fhp-char:hover + .fhp-char:not(:nth-child(2n+1)) { transform: translateX(10px); }
     .fhp-char:not(:nth-child(2n)):has(+ .fhp-char:hover) { transform: translateX(-10px); }
 }
