@@ -19,7 +19,6 @@
 |cap-4 = 
 }}
 
-
 <div style="text-align: center; margin: 20px 0;">
 <span style="display: inline-flex; align-items: center; width: 100%;">
 <span style="flex-grow: 1; height: 2px; background: purple; margin-right: 15px;"></span>
