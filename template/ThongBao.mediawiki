@@ -1,7 +1,7 @@
 <includeonly><div class="fhp-notice">
 <div class="fhp-notice-body">
 <div class="fhp-notice-title">Thông báo</div>
-<div class="fhp-notice-text">Wiki đang tạm dùng ảnh AI làm ảnh giữ chỗ vì còn thiếu tư liệu. Nếu bạn có ảnh hay tác phẩm đẹp muốn góp, hãy gửi qua mục '''suggestion''' trên Discord server của wiki hoặc email [mailto:fhpcguide@gmail.com fhpcguide@gmail.com]. Wiki cảm ơn bạn nhiều!</div>
+<div class="fhp-notice-text">Wiki đang tạm dùng ảnh AI làm ảnh giữ chỗ vì còn thiếu tư liệu. Nếu bạn có ảnh hay tác phẩm đẹp muốn góp, hãy gửi qua mục '''suggestion''' trên [https://discord.gg/5AeqceAJu2 Discord server của wiki] hoặc email [mailto:fhpcguide@gmail.com fhpcguide@gmail.com]. Wiki cảm ơn bạn nhiều!</div>
 </div>
 <div class="fhp-notice-icon">!</div>
 </div></includeonly>
