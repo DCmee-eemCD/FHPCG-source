@@ -1,0 +1,44 @@
+<includeonly><div class="fhp-notice">
+<div class="fhp-notice-body">
+<div class="fhp-notice-title">{{#if: {{{tieu-de|}}} | {{{tieu-de}}} | Thông báo }}</div>
+<div class="fhp-notice-text">{{#if: {{{noi-dung|}}} | {{{noi-dung}}} | Wiki đang tạm dùng ảnh AI làm ảnh giữ chỗ vì còn thiếu tư liệu. Nếu bạn có ảnh hay tác phẩm đẹp muốn góp, hãy gửi qua mục '''suggestion''' trên Discord server của wiki hoặc email [mailto:fhpcguide@gmail.com fhpcguide@gmail.com]. Wiki cảm ơn bạn nhiều! }}</div>
+</div>
+<div class="fhp-notice-icon">!</div>
+</div></includeonly>
+
+<noinclude>
+== Template:ThongBao ==
+Bảng thông báo/cảnh báo viền đôi, có dấu '''!''' bên phải. Đặt ở đầu trang hoặc bất cứ đâu cần.
+
+== Cách dùng ==
+Dùng nội dung mặc định (thông báo ảnh AI):
+<pre>
+{{ThongBao}}
+</pre>
+
+Tự viết tiêu đề và nội dung:
+<pre>
+{{ThongBao
+|tieu-de = Cảnh báo
+|noi-dung = Trang này có '''spoiler''' nặng nhé.
+}}
+</pre>
+
+== Tham số ==
+{| class="wikitable"
+! Tham số !! Ý nghĩa !! Nếu bỏ trống
+|-
+| <code>tieu-de</code> || Tiêu đề lớn của bảng || "Thông báo"
+|-
+| <code>noi-dung</code> || Nội dung thông báo || Thông báo về ảnh AI
+|}
+
+== Lưu ý ==
+* Cả hai tham số đều không bắt buộc.
+* Nội dung dùng được chữ đậm, chữ nghiêng và link như bình thường.
+* Cần ký tự <code><nowiki>|</nowiki></code> trong nội dung thì viết <code><nowiki>{{!}}</nowiki></code>. Link dạng <code><nowiki>[[Trang|chữ]]</nowiki></code> thì giữ nguyên.
+* Giao diện chỉnh trong <code>MediaWiki:Common.css</code>, class <code>.fhp-notice</code>.
+
+== Xem trước ==
+{{ThongBao}}
+</noinclude><includeonly><div
