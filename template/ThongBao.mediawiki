@@ -1,7 +1,7 @@
 <includeonly><div class="fhp-notice">
 <div class="fhp-notice-body">
-<div class="fhp-notice-title">{{#if: {{{tieu-de|}}} | {{{tieu-de}}} | Thông báo }}</div>
-<div class="fhp-notice-text">{{#if: {{{noi-dung|}}} | {{{noi-dung}}} | Wiki đang tạm dùng ảnh AI làm ảnh giữ chỗ vì còn thiếu tư liệu. Nếu bạn có ảnh hay tác phẩm đẹp muốn góp, hãy gửi qua mục '''suggestion''' trên Discord server của wiki hoặc email [mailto:fhpcguide@gmail.com fhpcguide@gmail.com]. Wiki cảm ơn bạn nhiều! }}</div>
+<div class="fhp-notice-title">Thông báo</div>
+<div class="fhp-notice-text">Wiki đang tạm dùng ảnh AI làm ảnh giữ chỗ vì còn thiếu tư liệu. Nếu bạn có ảnh hay tác phẩm đẹp muốn góp, hãy gửi qua mục '''suggestion''' trên Discord server của wiki hoặc email [mailto:fhpcguide@gmail.com fhpcguide@gmail.com]. Wiki cảm ơn bạn nhiều!</div>
 </div>
 <div class="fhp-notice-icon">!</div>
 </div></includeonly>
@@ -27,7 +27,7 @@ Tự viết tiêu đề và nội dung:
 == Tham số ==
 {| class="wikitable"
 ! Tham số !! Ý nghĩa !! Nếu bỏ trống
-|-
+|-sssss
 | <code>tieu-de</code> || Tiêu đề lớn của bảng || "Thông báo"
 |-
 | <code>noi-dung</code> || Nội dung thông báo || Thông báo về ảnh AI
@@ -41,4 +41,4 @@ Tự viết tiêu đề và nội dung:
 
 == Xem trước ==
 {{ThongBao}}
-</noinclude><includeonly><div
+</noinclude>
