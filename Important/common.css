@@ -680,11 +680,11 @@ ruby rt {
     margin-bottom: 22px;
 }
 
-/* Canon: viền trắng giữ nguyên, lòng đen trong suốt, padding ngang rộng hơn (tăng thì thẻ nhỏ lại) */
+/* Canon: viền trắng giữ nguyên, lòng đen trong suốt, padding ngang rộng hơn */
 .fhp-block-canon {
     padding: 18px 32px 10px 32px;
-    background: rgba(0, 0, 0, 0.55);   /* độ đen: tăng thì tối hơn, giảm thì trong hơn */
-    box-shadow: none;                  /* bỏ bóng trong màu xám của khối trắng */
+    background: rgba(0, 0, 0, 0.55);
+    box-shadow: none;
 }
 
 .fhp-block-canon .fhp-nav-title {
@@ -699,7 +699,7 @@ ruby rt {
     left: 0;
     width: 100%;
     height: 100%;
-    opacity: 0.3;                 /* độ mờ ảnh nền */
+    opacity: 0.3;
     z-index: 0;
     pointer-events: none;
 }
@@ -754,13 +754,16 @@ ruby rt {
 }
 
 /* --- 18.4 Gallery trong khối Navigation: 2 nút/hàng ---
-   Chỉnh ở 4 biến bên dưới (không cần sửa chỗ khác). Khung = ảnh + 40px, chiều cao khung = ảnh + 20px. */
+   Chỉnh kích thước và khoảng cách tại các biến bên dưới. */
+
 .fhp-block-nav {
-    padding: 18px 20px 10px 20px;   /* chữ không sát viền */
-    --nav-img: 190px;      /* cỡ ảnh */
-    --nav-gap-y: 28px;     /* khoảng cách dọc giữa các hàng */
-    --nav-gap-x: 40px;     /* khoảng cách ngang: mỗi bên của khung (giữa 2 cột = gấp đôi, 80px) */
-    --nav-font: 34px;      /* cỡ chữ tên nút */
+    padding: 18px 20px 10px 20px;
+
+    --nav-img: 190px;       /* Kích thước ảnh */
+    --nav-gap-y: 28px;      /* Khoảng cách dọc giữa các hàng */
+    --nav-gap-x: 40px;      /* Khoảng cách ngang mỗi bên */
+    --nav-font: 34px;       /* Cỡ chữ tên nút */
+    --nav-caption: 300px;   /* Độ rộng khung chữ, độc lập với ảnh */
 }
 
 .fhp-block-nav .wikia-gallery,
@@ -770,7 +773,7 @@ ruby rt {
     box-shadow: none !important;
 }
 
-/* chỉ cho vừa 2 khung/hàng, canh giữa */
+/* Chỉ cho vừa 2 khung/hàng, canh giữa */
 .fhp-block-nav .wikia-gallery {
     max-width: calc(2 * (var(--nav-img) + 40px + 2 * var(--nav-gap-x))) !important;
     margin: 0 auto !important;
@@ -784,21 +787,27 @@ ruby rt {
     text-align: center !important;
 }
 
+/* Caption: mở rộng khung chữ mà không thay đổi kích thước ảnh */
 .fhp-block-nav .wikia-gallery-item .lightbox-caption {
     display: block !important;
-    width: calc(var(--nav-img) + 40px) !important;
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+
+    width: var(--nav-caption) !important;
+    max-width: calc(100vw - 40px) !important;
     box-sizing: border-box !important;
-    margin: 0 auto !important;
+
+    margin: 0 !important;
     padding: 0 !important;
     text-align: center !important;
     font-size: var(--nav-font) !important;
     line-height: 1.2 !important;
-
-    /* Tự xuống dòng khi tên quá dài */
     white-space: normal !important;
     overflow-wrap: break-word;
 }
 
+/* Khung ảnh */
 .fhp-block-nav .wikia-gallery-item .thumb,
 .fhp-block-nav .wikia-gallery-item .thumbinner,
 .fhp-block-nav .wikia-gallery-item .gallery-image-wrapper,
@@ -818,6 +827,7 @@ ruby rt {
     box-shadow: none !important;
 }
 
+/* Ảnh */
 .fhp-block-nav .wikia-gallery-item .thumb img {
     position: static !important;
     top: 0 !important;
@@ -833,12 +843,14 @@ ruby rt {
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55)) !important;
 }
 
-/* --- 18.5 Hàng: Navigation 2/3 bên trái, Lưu ý + Official links chồng dọc 1/3 bên phải --- */
+/* --- 18.5 Hàng: Navigation 2/3 bên trái,
+   Lưu ý + Official links chồng dọc 1/3 bên phải --- */
+
 .fhp-row {
     display: grid !important;
     grid-template-columns: 2fr 1fr;
     grid-template-rows: auto 1fr;
-    gap: 22px;                         /* dọc = ngang, đồng đều với các khối khác */
+    gap: 22px;
     margin-bottom: 22px;
 }
 
@@ -847,7 +859,7 @@ ruby rt {
     width: auto !important;
 }
 
-/* Bỏ margin-bottom của mọi khối trắng trong hàng, kể cả khối Fandom bọc trong thẻ khác */
+/* Bỏ margin-bottom của mọi khối trắng trong hàng */
 .fhp-row .fhp-block {
     margin-bottom: 0 !important;
 }
@@ -877,6 +889,7 @@ ruby rt {
 }
 
 /* --- 18.6 Khối Canon: mỗi nút là 1 thẻ, ảnh làm nền, tỉ lệ 3:1 --- */
+
 .fhp-card {
     position: relative;
     overflow: hidden;
@@ -886,7 +899,8 @@ ruby rt {
     border-radius: var(--radius);
     background: var(--bg-main);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-    /* chống nháy: giữ thẻ trên layer GPU riêng */
+
+    /* Chống nháy: giữ thẻ trên layer GPU riêng */
     isolation: isolate;
     will-change: transform;
     transform: translateZ(0);
@@ -899,13 +913,21 @@ ruby rt {
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
-/* Lớp phủ gradient: tối bên trái (thẻ chữ căn trái), hover thì nhạt đi */
+/* Lớp phủ gradient */
 .fhp-card::after {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 0;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.12) 100%);
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.12) 45%,
+        rgba(0, 0, 0, 0.12) 100%
+    );
     pointer-events: none;
     transition: opacity 0.25s ease;
 }
@@ -925,10 +947,13 @@ ruby rt {
     z-index: 0;
 }
 
-/* Tên page: chữ to, góc trên trái, glow nhẹ */
+/* Tên page */
 .fhp-card-title {
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 1;
     padding: 10px 18px;
     text-align: left;
@@ -950,11 +975,14 @@ ruby rt {
     transition: text-shadow 0.25s ease;
 }
 
-/* kéo vùng bấm của link tên ra phủ cả thẻ */
+/* Kéo vùng bấm của link tên ra phủ cả thẻ */
 .mw-parser-output .fhp-card-title a::after {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 2;
 }
 
@@ -965,11 +993,11 @@ ruby rt {
         0 0 28px rgba(255, 255, 255, 0.35) !important;
 }
 
-/* Description: dưới tên, không nền, chữ trắng, tối đa 1/3 chiều dài thẻ */
+/* Description */
 .fhp-card-desc {
     position: absolute;
     left: 18px;
-    top: 86px;                   /* chỉnh khoảng cách tới tên ở đây */
+    top: 86px;
     z-index: 1;
     max-width: 33%;
     padding: 0;
@@ -984,7 +1012,7 @@ ruby rt {
     pointer-events: none;
 }
 
-/* Đoạn văn trong desc: cùng line-height với đoạn đầu */
+/* Đoạn văn trong desc */
 .fhp-card-desc p {
     margin: 8px 0 0 0 !important;
     padding: 0 !important;
@@ -996,7 +1024,7 @@ ruby rt {
     margin-top: 0 !important;
 }
 
-/* So le: thẻ 2, 4, 6... (con "odd" vì chữ Canon là con số 1) căn phải + gradient tối bên phải */
+/* So le: thẻ 2, 4, 6... căn phải */
 .fhp-block-canon > .fhp-card:nth-child(odd) .fhp-card-title {
     text-align: right;
 }
@@ -1008,10 +1036,16 @@ ruby rt {
 }
 
 .fhp-block-canon > .fhp-card:nth-child(odd)::after {
-    background: linear-gradient(270deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.12) 100%);
+    background: linear-gradient(
+        270deg,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.12) 45%,
+        rgba(0, 0, 0, 0.12) 100%
+    );
 }
 
 /* --- 18.7 Khối trắng cuối = nguyên khối là 1 cái nút --- */
+
 .fhp-bigbtn {
     margin-bottom: 22px;
 }
@@ -1035,7 +1069,8 @@ ruby rt {
     text-decoration: none !important;
 }
 
-/* --- 18.8 Bảng Update: 2 bảng trắng đứng cạnh nhau (Wiki Update | Server Update) --- */
+/* --- 18.8 Bảng Update: 2 bảng trắng đứng cạnh nhau --- */
+
 .fhp-logrow {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
@@ -1049,7 +1084,7 @@ ruby rt {
     padding: 18px 20px 14px 20px;
 }
 
-/* ẩn thẻ rỗng Fandom tự chèn giữa 2 bảng */
+/* Ẩn thẻ rỗng Fandom tự chèn giữa 2 bảng */
 .fhp-logrow > br,
 .fhp-logrow > p:empty {
     display: none !important;
@@ -1075,7 +1110,7 @@ ruby rt {
     line-height: 1.5;
 }
 
-/* heading (== chữ ==) trong khối trắng: màu đen thay vì trắng của nền wiki */
+/* Heading trong khối trắng: màu đen */
 .mw-parser-output .fhp-block h1,
 .mw-parser-output .fhp-block h2,
 .mw-parser-output .fhp-block h3,
@@ -1085,9 +1120,12 @@ ruby rt {
     color: #000000 !important;
 }
 
-/* --- 18.9 Icon mạng xã hội (thay Bootstrap Icons, vẽ bằng CSS mask) ---
-   Dùng: <i class="bi bi-discord"></i>, <i class="bi bi-youtube"></i>, <i class="bi bi-facebook"></i>
-   Màu icon = background-color (đổi thành currentColor nếu muốn theo màu chữ). */
+/* --- 18.9 Icon mạng xã hội (thay Bootstrap Icons) ---
+   Dùng: <i class="bi bi-discord"></i>
+         <i class="bi bi-youtube"></i>
+         <i class="bi bi-facebook"></i>
+*/
+
 .mw-parser-output .bi-discord,
 .mw-parser-output .bi-youtube,
 .mw-parser-output .bi-facebook {
