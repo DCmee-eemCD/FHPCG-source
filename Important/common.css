@@ -26,7 +26,8 @@
    19. Trang Characters
    20. Right rail
    21. Code Box (gập 10 dòng, Show all, tô màu cú pháp)
-   22. Responsive (mobile)
+   22. Thông báo
+   23. Responsive (mobile)
    ========================================================================== */
 
 /* ==========================================================================
@@ -1470,7 +1471,1588 @@ ruby rt {
 }
 
 /* ==========================================================================
-   22. RESPONSIVE (mobile) — gom hết vào đây, đặt cuối file để thắng rule gốc
+   23. THÔNG BÁO
+   ========================================================================== *
+/* Bảng thông báo (Template:ThongBao) */
+.fhp-notice {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 0 0 22px 0;
+    padding: 16px 26px;
+    border: 10px double var(--paper);   /* viền đôi */
+    border-radius: var(--radius);
+    background: rgba(0, 0, 0, 0.55);
+    font-family: var(--font-body);
+    color: var(--text-main);
+    clear: both;
+}
+.fhp-notice-body { flex: 1; min-width: 0; }
+.fhp-notice-title {
+    font-family: var(--font-jjk);
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+.fhp-notice-text { font-size: 15px; line-height: 1.5; }
+.fhp-notice-icon {
+    flex: 0 0 auto;
+    font-family: var(--font-jjk);
+    font-size: 90px;
+    line-height: 1;
+    color: var(--accent);
+}
+@media (max-width: 700px) {
+    .fhp-notice { gap: 12px; padding: 12px 14px; }
+    .fhp-notice-title { font-size: 26px; }
+    .fhp-notice-icon { font-size: 54px; }
+}
+
+/* ==========================================================================
+   23. RESPONSIVE (mobile) — gom hết vào đây, đặt cuối file để thắng rule gốc
+   ========================================================================== */
+@media (max-width: 700px) {
+    /* Main page */
+    .fhp-hero-title { font-size: 32px; }
+    .fhp-nav-title { font-size: 36px; }
+
+    .fhp-card-title { font-size: 30px; }
+    .fhp-card-desc { top: 52px; font-size: 12px; max-width: 55%; }
+
+    .fhp-row { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .fhp-row > .fhp-block-nav,
+    .fhp-row > .fhp-note,
+    .fhp-row > .fhp-links { grid-column: 1; grid-row: auto; }
+
+    /* Bảng Update: xếp dọc (cần !important vì rule gốc dùng !important) */
+    .fhp-logrow { grid-template-columns: 1fr !important; }
+
+    /* Trang Characters: 2 nút/hàng (lưới dùng flex nên chỉnh flex-basis, không dùng grid-template-columns) */
+    .fhp-cat-grid { --gap-x: 30px; }
+    .fhp-cat-grid > .fhp-char { flex-basis: calc((100% - var(--gap-x)) / 2); }
+    .fhp-cat-label { font-size: 22px; padding: 4px 18px; }
+
+    .fhp-char:hover + .fhp-char:not(:nth-child(3n+1)) { transform: none; }
+    .fhp-char:not(:nth-child(3n)):has(+ .fhp-char:hover) { transform: none; }
+    .fhp-char:hover + .fhp-char:not(:nth-child(2n+1)) { transform: translateX(10px); }
+    .fhp-char:not(:nth-child(2n)):has(+ .fhp-char:hover) { transform: translateX(-10px); }
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ==========================================================================
+   COMMON.CSS BY EUPHAUSIA SUPERBA, C. E. SHANNON & GEM DɛN — refactored v4
+
+   MỤC LỤC
+    0. Root variables
+    1. Fonts
+    2. Nền bài viết & màu chữ
+    3. Links
+    4. Portable infobox
+    5. Spoiler (neon red)
+    6. Tabber & wikitable
+    7. Scrollbar
+    8. Nút điều hướng bài viết
+    9. Ẩn categories
+   10. Gallery (main page, 3x4, nút Create Page)
+   11. Header / logo
+   12. Trang chủ
+   13. Border-radius 3px
+   14. Nút expand/collapse
+   15. Nút tên tài liệu
+   16. Đường kẻ ngang
+   17. Khối trắng dùng chung
+   18. Main page (hero, navigation, lưu ý, canon, nút lớn, update, icon)
+   19. Trang Characters
+   20. Right rail
+   21. Code Box (gập 10 dòng, Show all, tô màu cú pháp)
+   22. Thông báo
+   23. Responsive (mobile)
+   ========================================================================== */
+
+/* ==========================================================================
+   0. ROOT VARIABLES
+   ========================================================================== */
+:root {
+    /* Màu */
+    --bg-main: #171613;
+    --bg-panel: #201F1B;
+    --text-main: #E7E6DD;
+    --text-strong: #FAFAF7;
+    --text-dark: #171613;
+    --border: #8C8A7E;
+    --accent: #ED3761;
+    --accent-hover: #FF5075;
+    --neon-red: #E20000;
+    --neon-red-glow: #FF2E2E;
+
+    /* Khối trắng (main page, trang Characters) */
+    --paper: #fffffa;
+    --paper-border: 13px solid #ffffff;
+    --paper-shadow: inset 0 0 10px 2px rgba(0, 0, 0, 0.2);
+
+    /* Kích thước / hiệu ứng */
+    --radius: 3px;
+    --ease-pop: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* Font */
+    --font-jjk: 'Jujutsu Kaisen', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* ==========================================================================
+   1. FONTS
+   ========================================================================== */
+@font-face {
+    font-family: 'Jujutsu Kaisen';
+    src: url('https://cdn.jsdelivr.net/gh/DCmee-eemCD/FHPCG-source@main/font/SJ%20Jujutsu%20Kaisen.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+.inter-content {
+    font-family: var(--font-body);
+}
+
+/* Tên wiki trên header */
+.fandom-community-header__title,
+.fandom-community-header__title a,
+.fandom-community-header__community-name-wrapper a {
+    font-family: var(--font-jjk) !important;
+    font-weight: 500;
+    font-size: 40px !important;
+    letter-spacing: 1px !important;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.67);
+    color: #FFFFFF !important;
+    display: inline-block !important;
+    transform-origin: left center !important;
+    transition: transform 0.15s ease-out, color 0.15s ease-out !important;
+}
+
+.fandom-community-header__title a:hover,
+.fandom-community-header__community-name-wrapper a:hover,
+.fandom-community-header__title:hover {
+    color: #FFFFFF !important;
+    transform: scale(1.08) !important;
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 5px !important;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.67) !important;
+}
+
+h1,
+.firstHeading {
+    font-family: var(--font-jjk) !important;
+}
+
+/* Caption gallery (trang chủ + gallery 3x4) */
+.fhp-custom-gallery .wikia-gallery-item .lightbox-caption,
+.fhp-gallery-3x4 .wikia-gallery-item .lightbox-caption {
+    font-family: var(--font-jjk) !important;
+    font-size: 30px !important;
+    letter-spacing: 1px !important;
+}
+
+/* Đẩy chữ ruby text lên trên  */
+ruby rt {
+    display: inline-block !important;
+}
+
+/* ==========================================================================
+   2. NỀN BÀI VIẾT & MÀU CHỮ
+   ========================================================================== */
+
+/* Container cha: trong suốt, không blur (tránh dải mờ chạy từ đỉnh xuống cuối) */
+.resizable-container,
+.main-page-tag-container {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Chỉ khung chính có nền mờ 67% + blur */
+.page__main {
+    background-color: rgba(23, 22, 19, 0.67) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    backdrop-filter: blur(12px) !important;
+    color: var(--text-main);
+}
+
+/* Nội dung bên trong: nền trong suốt, màu chữ chuẩn */
+.page-content,
+.mw-parser-output {
+    background: transparent !important;
+    color: var(--text-main);
+}
+
+.mw-parser-output h1,
+.mw-parser-output h2,
+.mw-parser-output h3,
+.mw-parser-output h4,
+.mw-parser-output h5,
+.mw-parser-output h6 {
+    color: var(--text-strong) !important;
+    border-bottom-color: var(--border);
+}
+
+/* Title to trên cùng mỗi trang */
+.page-header__title {
+    font-size: 60px !important;
+    color: var(--text-strong) !important;
+    border-bottom-color: var(--border);
+}
+
+/* ==========================================================================
+   3. LINKS (bài viết, infobox, wikitable, footer) — glow áp dụng chung
+   ========================================================================== */
+.mw-parser-output a,
+.portable-infobox a,
+.wikitable a,
+.page-footer a,
+.license-description a {
+    color: var(--accent) !important;
+    font-weight: 600;
+    text-decoration: none;
+    text-shadow: 0 0 3px rgba(237, 55, 97, 0.55), 0 0 6px rgba(237, 55, 97, 0.3);
+    transition: all 0.15s ease-in-out;
+}
+
+.mw-parser-output a:hover,
+.portable-infobox a:hover,
+.wikitable a:hover,
+.page-footer a:hover,
+.license-description a:hover {
+    color: var(--accent-hover) !important;
+    text-decoration: underline;
+    text-shadow: none !important;
+}
+
+/* ==========================================================================
+   4. PORTABLE INFOBOX
+   ========================================================================== */
+.portable-infobox {
+    background-color: var(--bg-panel) !important;
+    border: 2px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    color: var(--text-main);
+    font-size: 15px !important;
+}
+
+.portable-infobox .pi-header,
+.portable-infobox .pi-title {
+    font-family: var(--font-jjk) !important;
+    letter-spacing: 1px !important;
+    background-color: var(--border) !important;
+    color: var(--text-dark) !important;
+    font-weight: 700;
+    font-size: 20px !important;
+    text-transform: uppercase;
+    padding: 6px 10px;
+}
+
+.portable-infobox .pi-data,
+.portable-infobox .pi-group {
+    border-bottom: 1px solid rgba(140, 138, 126, 0.25);
+}
+
+.portable-infobox .pi-data-label {
+    color: var(--text-strong);
+    font-weight: 600;
+    font-size: 15px !important;
+}
+
+.portable-infobox .pi-data-value {
+    font-size: 15px !important;
+}
+
+/* ==========================================================================
+   5. CẢNH BÁO SPOILER (Neon Red)
+   ========================================================================== */
+.spoiler-text {
+    background-color: #0A0A0A;
+    color: var(--neon-red) !important;
+    padding: 2px 6px;
+    border-radius: var(--radius);
+    border: 1px solid var(--neon-red);
+    font-weight: bold;
+    text-shadow:
+        0 0 2px var(--neon-red),
+        0 0 5px var(--neon-red),
+        0 0 10px var(--neon-red),
+        0 0 15px var(--neon-red-glow);
+    box-shadow: inset 0 0 5px rgba(226, 0, 0, 0.3);
+    transition: all 0.2s ease-in-out;
+}
+
+.spoiler-text:hover {
+    box-shadow:
+        0 0 8px rgba(226, 0, 0, 0.6),
+        inset 0 0 8px rgba(226, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   6. TABBER & WIKITABLE
+   ========================================================================== */
+.wds-tabs {
+    border-bottom: 2px solid var(--border) !important;
+}
+
+.wds-tabs__tab.is-selected {
+    color: var(--accent) !important;
+    border-bottom-color: var(--accent) !important;
+}
+
+.wikitable {
+    background-color: var(--bg-panel) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-main) !important;
+    border-radius: var(--radius);
+}
+
+.wikitable th {
+    background-color: var(--border) !important;
+    color: var(--text-dark) !important;
+}
+
+/* ==========================================================================
+   7. SCROLLBAR
+   ========================================================================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: var(--radius);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* ==========================================================================
+   8. NÚT ĐIỀU HƯỚNG BÀI VIẾT (Edit, Save, Menu)
+   ========================================================================== */
+.page-header__actions .wds-button,
+.page-header__actions .wds-button:hover,
+.page-header__actions a {
+    color: var(--text-main) !important;
+    font-weight: 700 !important;
+}
+
+.page-header__actions svg,
+.page-header__action-button svg {
+    fill: var(--text-main) !important;
+    color: var(--text-main) !important;
+}
+
+.page-header__actions .wds-button:hover,
+.page-header__action-button:hover svg {
+    color: var(--text-strong) !important;
+    fill: var(--text-strong) !important;
+}
+
+/* bỏ ô trắng của nút Save / Edit, chỉ giữ chữ và icon */
+.page-header__actions .wds-button,
+.page-header__actions .wds-button.wds-is-secondary,
+.page-header__actions .wds-button.wds-is-text,
+.page-header__action-button {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* hover: nền mờ nhẹ cho biết đang trỏ vào nút */
+.page-header__actions .wds-button:hover,
+.page-header__action-button:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* ==========================================================================
+   9. ẨN CATEGORIES Ở CUỐI TRANG
+   ========================================================================== */
+.page-footer__categories {
+    display: none !important;
+}
+
+/* ==========================================================================
+   10. GALLERY
+   ========================================================================== */
+
+/* --- 10.0 Gallery chung: .fhp-custom-gallery (đổ bóng) và .fhp-gallery-3x4 (viền sáng, lưới 3 cột) --- */
+.fhp-custom-gallery,
+.fhp-custom-gallery ul.gallery,
+.fhp-custom-gallery .gallerybox,
+.fhp-custom-gallery .wikia-gallery-item,
+.fhp-custom-gallery .gallerybox > div,
+.fhp-custom-gallery .thumb,
+.fhp-gallery-3x4,
+.fhp-gallery-3x4 ul.gallery,
+.fhp-gallery-3x4 .gallerybox,
+.fhp-gallery-3x4 .wikia-gallery-item,
+.fhp-gallery-3x4 .gallerybox > div,
+.fhp-gallery-3x4 .thumb {
+    overflow: visible !important;
+}
+
+.fhp-custom-gallery .wikia-gallery-item,
+.fhp-custom-gallery .gallerybox,
+.fhp-gallery-3x4 .wikia-gallery-item,
+.fhp-gallery-3x4 .gallerybox {
+    transition: transform 0.25s var(--ease-pop) !important;
+}
+
+.fhp-custom-gallery .wikia-gallery-item:hover,
+.fhp-custom-gallery .gallerybox:hover,
+.fhp-gallery-3x4 .wikia-gallery-item:hover,
+.fhp-gallery-3x4 .gallerybox:hover {
+    transform: translateY(-4px) !important;
+    z-index: 99 !important;
+}
+
+.fhp-custom-gallery .thumb,
+.fhp-custom-gallery .thumbinner,
+.fhp-custom-gallery .gallerybox .thumb,
+.fhp-gallery-3x4 .thumb,
+.fhp-gallery-3x4 .thumbinner,
+.fhp-gallery-3x4 .gallerybox .thumb {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+}
+
+.fhp-custom-gallery .thumb img,
+.fhp-custom-gallery .wikia-gallery-item .thumb img,
+.fhp-gallery-3x4 .thumb img,
+.fhp-gallery-3x4 .wikia-gallery-item .thumb img {
+    width: 125px !important;
+    height: 125px !important;
+    object-fit: contain;
+    border-radius: var(--radius) !important;
+    display: block;
+    margin: 10px auto !important;
+}
+
+.fhp-custom-gallery .wikia-gallery-item:hover .thumb img,
+.fhp-custom-gallery .gallerybox:hover .thumb img,
+.fhp-gallery-3x4 .wikia-gallery-item:hover .thumb img,
+.fhp-gallery-3x4 .gallerybox:hover .thumb img {
+    transform: scale(1.14) !important;
+}
+
+/* khác nhau: custom = đổ bóng, 3x4 = viền */
+.fhp-custom-gallery .thumb img,
+.fhp-custom-gallery .wikia-gallery-item .thumb img {
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.3)) !important;
+    transition: transform 0.25s var(--ease-pop), filter 0.25s ease !important;
+}
+
+.fhp-custom-gallery .wikia-gallery-item:hover .thumb img,
+.fhp-custom-gallery .gallerybox:hover .thumb img {
+    filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.35)) !important;
+}
+
+.fhp-gallery-3x4 ul.gallery {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 14px !important;
+}
+
+.fhp-gallery-3x4 .thumb img,
+.fhp-gallery-3x4 .wikia-gallery-item .thumb img {
+    border: 3px solid var(--border) !important;
+    filter: none !important;
+    transition: transform 0.25s var(--ease-pop), border-color 0.25s ease !important;
+}
+
+.fhp-gallery-3x4 .wikia-gallery-item:hover .thumb img,
+.fhp-gallery-3x4 .gallerybox:hover .thumb img {
+    border-color: var(--accent) !important;
+}
+
+/* --- 10.1 Nút "Create Page" (hình chữ nhật) --- */
+.fhp-create-btn {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: var(--accent);
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 14px;
+    text-shadow: none !important;
+    text-decoration: none !important;
+    border: 2px solid var(--text-strong);
+    border-radius: 0 !important;
+    transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+.fhp-create-btn:hover {
+    background-color: var(--accent-hover);
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+}
+
+/* ==========================================================================
+   11. HEADER / LOGO
+   ========================================================================== */
+.fandom-community-header,
+.fandom-community-header *,
+.fandom-sticky-header,
+.fandom-sticky-header * {
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+.fandom-community-header ::before,
+.fandom-community-header ::after,
+.fandom-sticky-header ::before,
+.fandom-sticky-header ::after {
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    content: none !important;
+}
+
+.main-page-tag-container,
+.page__main,
+.resizable-container {
+    border-top: none !important;
+}
+
+.fandom-community-header__image img {
+    transform: scale(1.2) !important;
+    transform-origin: center center !important;
+    transition: transform 0.15s ease-out !important;
+}
+
+.fandom-community-header__image:hover img {
+    transform: scale(1.32) !important;
+}
+
+/* ==========================================================================
+   12. TRANG CHỦ
+   ========================================================================== */
+.rootpage-FHP_Colony_Guide_Wiki #firstHeading {
+    display: none;
+}
+
+/* ==========================================================================
+   13. BORDER-RADIUS 3PX (page, right rail, recent images)
+   ========================================================================== */
+.page__main,
+.page-content,
+.mw-parser-output,
+.resizable-container,
+.main-page-tag-container,
+.right-rail-wrapper *,
+.page__right-rail *,
+.recent-images,
+.recent-images__item,
+.recent-images__image,
+.recent-images__image img,
+.recent-images__slide {
+    border-radius: var(--radius) !important;
+}
+
+/* ==========================================================================
+   14. NÚT EXPAND/COLLAPSE (mũi tên SVG)
+   ========================================================================== */
+.mw-collapsible {
+    position: relative;
+}
+
+.mw-collapsible-toggle {
+    float: right !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: inherit !important;            /* cùng màu chữ chỗ chứa nút */
+    cursor: pointer !important;
+    user-select: none;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.mw-collapsible-toggle a {
+    font-size: 0 !important;
+    color: transparent !important;
+}
+
+/* giữ chữ của nút theo màu chữ */
+.mw-collapsible-toggle .mw-collapsible-text {
+    color: inherit !important;
+}
+
+/* Mũi tên: đang MỞ = xoay 180° (chỉ lên) */
+.mw-collapsible-toggle::after {
+    content: '';
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    background-color: currentColor !important;
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E");
+    -webkit-mask: var(--arrow) no-repeat center / contain;
+    mask: var(--arrow) no-repeat center / contain;
+    filter: drop-shadow(0 0 4px rgba(237, 55, 97, 0.6));
+    transform: rotate(180deg);
+    transform-origin: center center;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease, filter 0.15s ease;
+}
+
+/* Đang ĐÓNG = xoay 0° (chỉ xuống) */
+.mw-collapsible-toggle.mw-collapsible-toggle-collapsed::after,
+.mw-collapsed .mw-collapsible-toggle::after {
+    transform: rotate(0deg);
+}
+
+.mw-collapsible-toggle:hover::after {
+    filter: drop-shadow(0 0 8px rgba(255, 80, 117, 0.95));
+}
+
+/* ==========================================================================
+   15. NÚT TÊN TÀI LIỆU (button-style, click full vùng)
+   ========================================================================== */
+.fhp-entry-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 4px 0;
+}
+
+.fhp-entry-btn a {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 14px;
+    background-color: #2A2620;
+    color: #ECE6D6 !important;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: left;
+    text-shadow: none !important;
+    text-decoration: none !important;
+    border: 2px solid var(--text-strong);
+    border-radius: 0 !important;
+    transition: background-color 0.15s ease-in-out, transform 0.15s ease-in-out;
+}
+
+.fhp-entry-btn a:hover {
+    background-color: #3A352C;
+    transform: translateX(3px);
+}
+
+/* ==========================================================================
+   16. ĐƯỜNG KẺ NGANG (<hr> / "----")
+   ========================================================================== */
+.mw-parser-output hr {
+    height: 2px !important;
+    background-color: var(--border) !important;
+    border: none !important;
+    margin: 20px 0 !important;
+}
+
+/* ==========================================================================
+   17. KHỐI TRẮNG DÙNG CHUNG
+   (main page, trang Characters, nút lớn "Don't understand?")
+   ========================================================================== */
+.fhp-block,
+.fhp-cat,
+.mw-parser-output .fhp-bigbtn a {
+    background: var(--paper);
+    box-shadow: var(--paper-shadow);
+    border: var(--paper-border);
+    border-radius: var(--radius);
+    color: #000000;
+}
+
+/* Ảnh lấp đầy khung, không tràn (nền hero, nền thẻ Canon, ảnh nhân vật) */
+.fhp-block-bg figure,
+.fhp-block-bg a,
+.fhp-block-bg span,
+.fhp-card-bg figure,
+.fhp-card-bg a,
+.fhp-card-bg span,
+.fhp-char-img figure,
+.fhp-char-img a,
+.fhp-char-img span {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.fhp-block-bg img,
+.fhp-card-bg img,
+.fhp-char-img img {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    object-fit: cover !important;
+}
+
+/* ==========================================================================
+   18. MAIN PAGE
+   ========================================================================== */
+
+/* --- 18.1 Khối trắng cơ bản --- */
+.fhp-block {
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+/* Canon: viền trắng giữ nguyên, lòng đen trong suốt, padding ngang rộng hơn (tăng thì thẻ nhỏ lại) */
+.fhp-block-canon {
+    padding: 18px 32px 10px 32px;
+    background: rgba(0, 0, 0, 0.55);   /* độ đen: tăng thì tối hơn, giảm thì trong hơn */
+    box-shadow: none;                  /* bỏ bóng trong màu xám của khối trắng */
+}
+
+.fhp-block-canon .fhp-nav-title {
+    color: #ffffff;
+    -webkit-text-stroke: 0.5px #ffffff;
+}
+
+/* --- 18.2 Hero (khối đầu, ảnh nền mờ) --- */
+.fhp-block-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.3;                 /* độ mờ ảnh nền */
+    z-index: 0;
+    pointer-events: none;
+}
+
+.fhp-block-content {
+    position: relative;
+    z-index: 1;
+    text-align: left;
+}
+
+.fhp-hero-title {
+    font-family: var(--font-jjk);
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: 1px;
+    color: #000000;
+    margin-bottom: 10px;
+    -webkit-text-stroke: 0.5px #000000;
+}
+
+.fhp-hero-version {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.fhp-hero-tagline {
+    font-size: 16px;
+    font-style: italic;
+    margin-bottom: 18px;
+}
+
+.fhp-hero-stats {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.fhp-hero-note {
+    font-size: 15px;
+    opacity: 0.75;
+}
+
+/* --- 18.3 Tiêu đề khối (Navigation, Canon...) --- */
+.fhp-nav-title {
+    font-family: var(--font-jjk);
+    font-size: 52px;
+    letter-spacing: 1px;
+    color: #000000;
+    text-align: left;
+    margin-bottom: 14px;
+    -webkit-text-stroke: 0.5px #000000;
+}
+
+/* --- 18.4 Gallery trong khối Navigation: 2 nút/hàng ---
+   Chỉnh ở 4 biến bên dưới (không cần sửa chỗ khác). Khung = ảnh + 40px, chiều cao khung = ảnh + 20px. */
+.fhp-block-nav {
+    padding: 18px 20px 10px 20px;   /* chữ không sát viền */
+    --nav-img: 190px;      /* cỡ ảnh */
+    --nav-gap-y: 28px;     /* khoảng cách dọc giữa các hàng */
+    --nav-gap-x: 40px;     /* khoảng cách ngang: mỗi bên của khung (giữa 2 cột = gấp đôi, 80px) */
+    --nav-font: 34px;      /* cỡ chữ tên nút */
+}
+
+.fhp-block-nav .wikia-gallery,
+.fhp-block-nav .wikia-gallery-row {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* chỉ cho vừa 2 khung/hàng, canh giữa */
+.fhp-block-nav .wikia-gallery {
+    max-width: calc(2 * (var(--nav-img) + 40px + 2 * var(--nav-gap-x))) !important;
+    margin: 0 auto !important;
+}
+
+.fhp-block-nav .wikia-gallery-item {
+    width: calc(var(--nav-img) + 40px) !important;
+    margin: 0 var(--nav-gap-x) var(--nav-gap-y) var(--nav-gap-x) !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    text-align: center !important;
+}
+
+.fhp-block-nav .wikia-gallery-item .lightbox-caption {
+    display: block !important;
+    width: calc(var(--nav-img) + 40px) !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    text-align: center !important;
+    font-size: var(--nav-font) !important;
+    line-height: 1.2 !important;
+
+    /* Tự xuống dòng khi tên quá dài */
+    white-space: normal !important;
+    overflow-wrap: break-word;
+}
+
+.fhp-block-nav .wikia-gallery-item .thumb,
+.fhp-block-nav .wikia-gallery-item .thumbinner,
+.fhp-block-nav .wikia-gallery-item .gallery-image-wrapper,
+.fhp-block-nav .wikia-gallery-item .gallery-image-wrapper a {
+    display: block !important;
+    position: relative !important;
+    top: 0 !important;
+    bottom: auto !important;
+    width: calc(var(--nav-img) + 40px) !important;
+    height: calc(var(--nav-img) + 20px) !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    vertical-align: top !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.fhp-block-nav .wikia-gallery-item .thumb img {
+    position: static !important;
+    top: 0 !important;
+    transform: none !important;
+    display: block !important;
+    width: var(--nav-img) !important;
+    height: var(--nav-img) !important;
+    max-width: none !important;
+    object-fit: contain;
+    border: none !important;
+    margin: 10px auto !important;
+    vertical-align: top !important;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55)) !important;
+}
+
+/* --- 18.5 Hàng: Navigation 2/3 bên trái, Lưu ý + Official links chồng dọc 1/3 bên phải --- */
+.fhp-row {
+    display: grid !important;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 22px;                         /* dọc = ngang, đồng đều với các khối khác */
+    margin-bottom: 22px;
+}
+
+.fhp-row > .fhp-block {
+    min-width: 0;
+    width: auto !important;
+}
+
+/* Bỏ margin-bottom của mọi khối trắng trong hàng, kể cả khối Fandom bọc trong thẻ khác */
+.fhp-row .fhp-block {
+    margin-bottom: 0 !important;
+}
+
+.fhp-row > .fhp-block-nav {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+
+.fhp-row > .fhp-note {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.fhp-row > .fhp-links {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.fhp-note-title {
+    font-family: var(--font-jjk);
+    font-size: 40px;
+    letter-spacing: 1px;
+    -webkit-text-stroke: 0.5px #000000;
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+/* --- 18.6 Khối Canon: mỗi nút là 1 thẻ, ảnh làm nền, tỉ lệ 3:1 --- */
+.fhp-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+    aspect-ratio: 3 / 1;
+    margin: 0 0 28px 0;
+    border-radius: var(--radius);
+    background: var(--bg-main);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    /* chống nháy: giữ thẻ trên layer GPU riêng */
+    isolation: isolate;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fhp-card:hover {
+    transform: translateZ(0) scale(1.03);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Lớp phủ gradient: tối bên trái (thẻ chữ căn trái), hover thì nhạt đi */
+.fhp-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.12) 100%);
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.fhp-card:hover::after {
+    opacity: 0.4;
+}
+
+/* Ảnh nền */
+.fhp-card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* Tên page: chữ to, góc trên trái, glow nhẹ */
+.fhp-card-title {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 1;
+    padding: 10px 18px;
+    text-align: left;
+    font-family: var(--font-jjk);
+    font-size: 59px;
+    line-height: 1.1;
+    letter-spacing: 1px;
+    -webkit-text-stroke: 1px #ffffff;
+}
+
+.mw-parser-output .fhp-card-title a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-weight: normal;
+    text-shadow:
+        0 0 4px rgba(255, 255, 255, 0.6),
+        0 0 10px rgba(255, 255, 255, 0.4),
+        0 0 20px rgba(255, 255, 255, 0.25) !important;
+    transition: text-shadow 0.25s ease;
+}
+
+/* kéo vùng bấm của link tên ra phủ cả thẻ */
+.mw-parser-output .fhp-card-title a::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 2;
+}
+
+.fhp-card:hover .fhp-card-title a {
+    text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.8),
+        0 0 14px rgba(255, 255, 255, 0.55),
+        0 0 28px rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Description: dưới tên, không nền, chữ trắng, tối đa 1/3 chiều dài thẻ */
+.fhp-card-desc {
+    position: absolute;
+    left: 18px;
+    top: 86px;                   /* chỉnh khoảng cách tới tên ở đây */
+    z-index: 1;
+    max-width: 33%;
+    padding: 0;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.3;
+    text-align: left;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+}
+
+/* Đoạn văn trong desc: cùng line-height với đoạn đầu */
+.fhp-card-desc p {
+    margin: 8px 0 0 0 !important;
+    padding: 0 !important;
+    line-height: 1.3 !important;
+    font-size: inherit !important;
+}
+
+.fhp-card-desc p:first-child {
+    margin-top: 0 !important;
+}
+
+/* So le: thẻ 2, 4, 6... (con "odd" vì chữ Canon là con số 1) căn phải + gradient tối bên phải */
+.fhp-block-canon > .fhp-card:nth-child(odd) .fhp-card-title {
+    text-align: right;
+}
+
+.fhp-block-canon > .fhp-card:nth-child(odd) .fhp-card-desc {
+    left: auto;
+    right: 18px;
+    text-align: right;
+}
+
+.fhp-block-canon > .fhp-card:nth-child(odd)::after {
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.12) 100%);
+}
+
+/* --- 18.7 Khối trắng cuối = nguyên khối là 1 cái nút --- */
+.fhp-bigbtn {
+    margin-bottom: 22px;
+}
+
+.mw-parser-output .fhp-bigbtn a {
+    display: block;
+    padding: 20px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000 !important;
+    text-shadow: none !important;
+    text-decoration: none !important;
+    transition: transform 0.15s ease-in-out, background-color 0.15s ease-in-out;
+}
+
+.mw-parser-output .fhp-bigbtn a:hover {
+    background: #ffffff;
+    color: var(--accent) !important;
+    transform: translateY(-3px);
+    text-decoration: none !important;
+}
+
+/* --- 18.8 Bảng Update: 2 bảng trắng đứng cạnh nhau (Wiki Update | Server Update) --- */
+.fhp-logrow {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.fhp-logrow .fhp-block {
+    margin-bottom: 0 !important;
+    min-width: 0;
+    padding: 18px 20px 14px 20px;
+}
+
+/* ẩn thẻ rỗng Fandom tự chèn giữa 2 bảng */
+.fhp-logrow > br,
+.fhp-logrow > p:empty {
+    display: none !important;
+}
+
+.fhp-log-title {
+    font-family: var(--font-jjk);
+    font-size: 40px;
+    letter-spacing: 1px;
+    color: #000000;
+    -webkit-text-stroke: 0.5px #000000;
+    margin-bottom: 10px;
+}
+
+.fhp-log ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.fhp-log li {
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* heading (== chữ ==) trong khối trắng: màu đen thay vì trắng của nền wiki */
+.mw-parser-output .fhp-block h1,
+.mw-parser-output .fhp-block h2,
+.mw-parser-output .fhp-block h3,
+.mw-parser-output .fhp-block h4,
+.mw-parser-output .fhp-block h5,
+.mw-parser-output .fhp-block h6 {
+    color: #000000 !important;
+}
+
+/* --- 18.9 Icon mạng xã hội (thay Bootstrap Icons, vẽ bằng CSS mask) ---
+   Dùng: <i class="bi bi-discord"></i>, <i class="bi bi-youtube"></i>, <i class="bi bi-facebook"></i>
+   Màu icon = background-color (đổi thành currentColor nếu muốn theo màu chữ). */
+.mw-parser-output .bi-discord,
+.mw-parser-output .bi-youtube,
+.mw-parser-output .bi-facebook {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 6px;
+    vertical-align: -0.15em;
+    background-color: var(--accent);
+    -webkit-mask: var(--icon) no-repeat center / contain;
+    mask: var(--icon) no-repeat center / contain;
+}
+
+.mw-parser-output .bi-discord {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612'/%3E%3C/svg%3E");
+}
+
+.mw-parser-output .bi-youtube {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z'/%3E%3C/svg%3E");
+}
+
+.mw-parser-output .bi-facebook {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   19. TRANG CHARACTERS: BẢNG PHÂN LOẠI + NÚT NHÂN VẬT
+   ========================================================================== */
+
+/* Bảng phân loại: viền trắng giữ nguyên, lòng đen trong suốt
+   (không để overflow:hidden, nếu không ô phân loại bị cắt) */
+.fhp-cat {
+    position: relative;
+    padding: 44px 24px 10px 24px;     /* chừa chỗ phía trên cho ô phân loại */
+    margin: 70px 0 70px 0;            /* trên/dưới: khoảng cách giữa các bảng */
+    background: rgba(0, 0, 0, 0.55);  /* độ đen: tăng thì tối hơn, giảm thì trong hơn */
+    box-shadow: none;                 /* bỏ bóng trong màu xám của khối trắng */
+}
+
+/* Ô phân loại: giữa cạnh trên cùng */
+.fhp-cat-label {
+    position: absolute;
+    top: -13px;                       /* = độ dày viền bảng */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    padding: 6px 28px;
+    background: var(--paper);
+    border: 4px solid #ffffff;
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 8px 2px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.25);
+    font-family: var(--font-jjk);
+    font-size: 30px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    color: #000000;
+}
+
+/* Lưới nút: tối đa 3 nút/hàng, hàng thiếu nút tự căn giữa.
+   To/nhỏ nút: chỉnh --char-w */
+.fhp-cat-grid {
+    --gap-x: 60px;
+    --char-w: 230px;                  /* bề ngang 1 nút */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px var(--gap-x);
+    margin: 0 auto 18px auto;
+    max-width: calc(3 * var(--char-w) + 2 * var(--gap-x));
+}
+
+.fhp-cat-grid > .fhp-char {
+    flex: 0 0 calc((100% - 2 * var(--gap-x)) / 3);   /* 3 nút/hàng */
+    min-width: 0;
+}
+
+/* Ẩn thẻ rỗng Fandom tự chèn (p, br...) để không làm lệch căn giữa */
+.fhp-cat-grid > :not(.fhp-char) {
+    display: none !important;
+}
+
+/* Bảng không có nút nào: hiện "Chưa có tài liệu" */
+.fhp-cat-grid:not(:has(.fhp-char))::before {
+    content: "Chưa có tài liệu";
+    flex: 1 1 100%;
+    padding: 6px 0 22px 0;
+    text-align: center;
+    font-family: var(--font-jjk);
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Nút nhân vật */
+.fhp-char {
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover: phóng to, hai nút kề bên (cùng hàng) nhích ra */
+.fhp-char:hover {
+    transform: scale(1.07);
+    z-index: 5;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+.fhp-char:hover + .fhp-char:not(:nth-child(3n+1)) {
+    transform: translateX(12px);
+}
+
+.fhp-char:not(:nth-child(3n)):has(+ .fhp-char:hover) {
+    transform: translateX(-12px);
+}
+
+/* Ảnh 41:45 */
+.fhp-char-img {
+    position: relative;
+    aspect-ratio: 41 / 45;
+    overflow: hidden;
+    background: var(--bg-main);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* Ô tên dưới ảnh */
+.fhp-char-name {
+    background: #ffffff;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 8px 6px;
+    text-align: center;
+    font-family: var(--font-jjk);
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.mw-parser-output .fhp-char-name a {
+    color: #000000 !important;
+    text-shadow: none !important;
+    text-decoration: none !important;
+    font-weight: normal;
+}
+
+/* Vùng bấm phủ cả nút */
+.mw-parser-output .fhp-char-name a::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 2;
+}
+
+.mw-parser-output .fhp-char:hover .fhp-char-name a {
+    color: var(--accent) !important;
+}
+
+/* ==========================================================================
+   20. RIGHT RAIL
+   ========================================================================== */
+
+/* Ghi chú LƯU Ý (common.js chèn vào) */
+.fhp-disclaimer,
+.fhp-disclaimer * {
+    text-align: left !important;
+}
+.fhp-disclaimer {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-main);
+    letter-spacing: 0.01em;
+    font-kerning: none;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(231, 230, 221, 0.2);
+}
+.fhp-disclaimer ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.fhp-disclaimer li {
+    margin: 0;
+    padding-left: 0.9em;   /* dòng xuống hàng thụt vào cho thẳng */
+    text-indent: -0.9em;   /* riêng dòng đầu kéo ngược ra để chứa dấu • */
+    word-spacing: normal;
+}
+.fhp-disclaimer li::before { content: "•\0000a0"; }
+.fhp-disclaimer b { font-weight: 700; color: #fff; }
+
+/* Rộng thêm 1/4 (310px -> 388px), chỉ khi rail đang mở */
+.page__right-rail:not(.is-rail-hidden) {
+    width: 388px !important;
+    flex: 0 0 388px !important;
+    margin-left: 10px !important;   /* khe hở với khung bài viết */
+    padding-left: 0 !important;
+}
+
+.page__right-rail:not(.is-rail-hidden) .right-rail-wrapper {
+    width: 100% !important;
+}
+
+/* bỏ khoảng trống mặc định giữa bài viết và cột phải */
+.page__main {
+    margin-right: 0 !important;
+}
+
+.page,
+.page.has-right-rail {
+    column-gap: 0 !important;
+    gap: 0 !important;
+}
+
+/* ==========================================================================
+   21. CODE BOX
+   Dùng: <div class="mw-collapsible mw-collapsed fhp-codebox"> + <pre class="fhp-code"> hoặc <syntaxhighlight>
+   ========================================================================== */
+
+/* Chung: font + bấm 1 cái là chọn hết (pre đứng riêng và pre của syntaxhighlight) */
+.mw-parser-output pre.fhp-code,
+.mw-parser-output .fhp-codebox .mw-highlight pre {
+    padding: 12px 14px;
+    color: var(--text-main);
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre;
+    tab-size: 4;
+    cursor: copy;
+    -webkit-user-select: all;
+    user-select: all;
+}
+
+/* pre đứng riêng (không có khung): có viền riêng, cao ~10 dòng, cuộn trong khung */
+.mw-parser-output pre.fhp-code {
+    max-height: 15em;                 /* ~10 dòng; tăng/giảm để đổi số dòng hiện */
+    overflow: auto;
+    margin: 12px 0;
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+}
+
+/* Khung chứa: gập ~10 dòng + nút Show all + chú thích */
+.mw-parser-output .fhp-codebox {
+    display: flex !important;
+    flex-direction: column;
+    margin: 14px 0;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-panel);
+    overflow: hidden;
+    float: none;
+}
+
+/* Bên trong khung: bỏ viền/nền của pre, khung đã có sẵn */
+.mw-parser-output .fhp-codebox pre.fhp-code,
+.mw-parser-output .fhp-codebox .mw-highlight,
+.mw-parser-output .fhp-codebox .mw-highlight pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+/* chú thích phía trên */
+.fhp-code-hint {
+    order: 1;
+    padding: 6px 14px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--text-main);
+    opacity: 0.75;
+    border-bottom: 1px solid var(--border);
+}
+
+/* vùng code */
+.fhp-codebox > .mw-collapsible-content {
+    order: 2;
+    position: relative;
+}
+
+/* đang gập: chỉ hiện ~10 dòng, mờ dần ở đáy */
+.fhp-codebox.mw-collapsed > .mw-collapsible-content {
+    display: block !important;
+    max-height: 220px;                /* 8 dòng ≈ 180px, 10 dòng ≈ 220px */
+    overflow: hidden;
+}
+
+.fhp-codebox.mw-collapsed > .mw-collapsible-content::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--bg-panel));
+    pointer-events: none;
+}
+
+/* nút Show all / Show less (ghi đè mũi tên ở mục 14) */
+.fhp-codebox > .mw-collapsible-toggle {
+    order: 3;
+    float: none !important;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 0 !important;
+    border-top: 1px solid var(--border);
+    background: rgba(237, 55, 97, 0.12);
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+    color: var(--accent) !important;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.fhp-codebox > .mw-collapsible-toggle a {
+    font-size: 14px !important;
+    color: var(--accent) !important;
+    text-decoration: none !important;
+}
+
+/* ẩn dấu [ ] mặc định quanh chữ Show all / Show less (Fandom vẽ bằng ::before và ::after) */
+.fhp-codebox > .mw-collapsible-toggle::before {
+    content: none !important;
+    display: none !important;
+}
+.fhp-codebox > .mw-collapsible-toggle::after {
+    display: none !important;
+}
+
+.fhp-codebox > .mw-collapsible-toggle:hover {
+    background: rgba(237, 55, 97, 0.25);
+}
+
+/* màu cú pháp (syntaxhighlight / Pygments) */
+.fhp-codebox .mw-highlight .c,
+.fhp-codebox .mw-highlight .c1,
+.fhp-codebox .mw-highlight .cm,
+.fhp-codebox .mw-highlight .cs  { color: #7f8a96 !important; font-style: italic; }   /* comment: xám */
+.fhp-codebox .mw-highlight .k,
+.fhp-codebox .mw-highlight .kd,
+.fhp-codebox .mw-highlight .kc,
+.fhp-codebox .mw-highlight .kr,
+.fhp-codebox .mw-highlight .kt,
+.fhp-codebox .mw-highlight .kn,
+.fhp-codebox .mw-highlight .ow  { color: #ff5075 !important; }                       /* từ khoá: hồng đỏ */
+.fhp-codebox .mw-highlight .s,
+.fhp-codebox .mw-highlight .s1,
+.fhp-codebox .mw-highlight .s2,
+.fhp-codebox .mw-highlight .sa,
+.fhp-codebox .mw-highlight .sb,
+.fhp-codebox .mw-highlight .se  { color: #a8e08a !important; }                       /* chuỗi: xanh lá */
+.fhp-codebox .mw-highlight .m,
+.fhp-codebox .mw-highlight .mi,
+.fhp-codebox .mw-highlight .mf,
+.fhp-codebox .mw-highlight .mh,
+.fhp-codebox .mw-highlight .il  { color: #f2b366 !important; }                       /* số: cam */
+.fhp-codebox .mw-highlight .nf,
+.fhp-codebox .mw-highlight .fm,
+.fhp-codebox .mw-highlight .nb,
+.fhp-codebox .mw-highlight .bp  { color: #6cc4ff !important; }                       /* hàm / built-in: xanh dương */
+.fhp-codebox .mw-highlight .nc,
+.fhp-codebox .mw-highlight .nn,
+.fhp-codebox .mw-highlight .nt,
+.fhp-codebox .mw-highlight .na  { color: #e0a8ff !important; }                       /* class / tag / thuộc tính: tím */
+.fhp-codebox .mw-highlight .o,
+.fhp-codebox .mw-highlight .p   { color: #c9c8be !important; }                       /* toán tử, dấu câu */
+
+/* code ngắn (JS đánh dấu fhp-codebox-short): bỏ nút Show all, hiện đủ nội dung */
+.fhp-codebox-short > .mw-collapsible-toggle {
+    display: none !important;
+}
+
+.fhp-codebox-short.mw-collapsed > .mw-collapsible-content {
+    max-height: none;
+    overflow: visible;
+}
+
+.fhp-codebox-short.mw-collapsed > .mw-collapsible-content::after {
+    display: none;
+}
+
+/* ==========================================================================
+   23. THÔNG BÁO
+   ========================================================================== *
+/* Bảng thông báo (Template:ThongBao) */
+.fhp-notice {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 0 0 22px 0;
+    padding: 16px 26px;
+    border: 10px double var(--paper);   /* viền đôi */
+    border-radius: var(--radius);
+    background: rgba(0, 0, 0, 0.55);
+    font-family: var(--font-body);
+    color: var(--text-main);
+    clear: both;
+}
+.fhp-notice-body { flex: 1; min-width: 0; }
+.fhp-notice-title {
+    font-family: var(--font-jjk);
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+.fhp-notice-text { font-size: 15px; line-height: 1.5; }
+.fhp-notice-icon {
+    flex: 0 0 auto;
+    font-family: var(--font-jjk);
+    font-size: 90px;
+    line-height: 1;
+    color: var(--accent);
+}
+@media (max-width: 700px) {
+    .fhp-notice { gap: 12px; padding: 12px 14px; }
+    .fhp-notice-title { font-size: 26px; }
+    .fhp-notice-icon { font-size: 54px; }
+}
+
+/* ==========================================================================
+   23. RESPONSIVE (mobile) — gom hết vào đây, đặt cuối file để thắng rule gốc
    ========================================================================== */
 @media (max-width: 700px) {
     /* Main page */
