@@ -15,7 +15,7 @@
 <div class="fhp-custom-gallery">
 <gallery position="center" captionalign="center" navigation="true" captiontextcolor="#121214" bordercolor="transparent" captionposition="below" orientation="none" widths="300">
 MrL.png|'''Chú Thuật Sư'''|link=Chú Thuật Sư
-Fuhkunah.png|'''Chú Nguyền Sư, Chú Linh và Thức Thần'''|link=Chú Nguyền Sư
+Fuhkunah.png|'''Chú Nguyền Sư, Chú Linh, Thức Thần'''|link=Chú Nguyền Sư
 JoGOAT.png|'''Barriers'''|link=Barriers
 TheHoSi.png|'''Chú Cụ'''|link=Chú Cụ
 Amen.gif|'''Peak things'''|link=The Peak Page
@@ -90,17 +90,15 @@ Lore có thể giúp chúng ta tìm hiểu '''nhiều thứ''' về '''thế gi�
 <div class="fhp-logrow">
 <div class="fhp-block fhp-log">
 <div class="fhp-log-title">Wiki Update</div>
-== '''Rel 0.5.1'''  ==
+== '''Rel 0.5.2'''  ==
 25/12/2026
  '''Content:'''
  Document rewrite:
  - Updated [[Fuhkunah]]
- - Updated [[CSR-001]]
- - Updated [[Wiki's Language]]
- - Updated [[Grade]]
- 
- Navigation:
- - Added [[Grade]]
+ - Updated [[Chú Nguyền Sư|Chú Nguyền Sư, Chú Linh, Thức Thần]] page
+ - Updated rightail disclaimer
+ New Documents:
+ - Added [[CPR-001|CPR-001 — Dancing Girl]]
 
 </div>
 <div class="fhp-block fhp-log">
