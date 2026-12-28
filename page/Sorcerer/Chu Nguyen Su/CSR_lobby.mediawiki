@@ -22,13 +22,13 @@
 <div style="text-align: center; margin: 20px 0;">
 <span style="display: inline-flex; align-items: center; width: 100%;">
 <span style="flex-grow: 1; height: 2px; background: purple; margin-right: 15px;"></span>
-<span style="font-family: 'Jujutsu Kaisen'; font-size: 400%; text-shadow: 0 0 10px #592899; color: #c25ce0; ; background: -webkit-linear-gradient(#FFFFFF, white); -webkit-background-clip: text; -webkit-text-fill-color: #140738;">Nguyền Hồn</span>
+<span style="font-family: 'Jujutsu Kaisen'; font-size: 400%; text-shadow: 0 0 10px #592899; color: #c25ce0; ; background: -webkit-linear-gradient(#FFFFFF, white); -webkit-background-clip: text; -webkit-text-fill-color: #140738;">Chú Linh</span>
 <span style="flex-grow: 1; height: 2px; background: purple; margin-left: 15px;"></span>
 </span>
 </div>
 <div class="inter-content">
 <div style="max-width: 80%; width: 100%; font-weight: bold">
-'''Nguyền Hồn''' là những thực thể sinh ra từ những cảm xúc tiêu cực của loài người.
+'''Chú Linh''' là những thực thể sinh ra từ những cảm xúc tiêu cực của loài người.
 </div>
 </div>
 
@@ -39,6 +39,7 @@
 |cap-2 = 
 |tien-cap-2 = 
 |cap-3 = 
+<div class="fhp-entry-btn">[[CPR-001|CSR-001 ⋅ Dancing Girl]]</div>
 |cap-4 = 
 }}
 
