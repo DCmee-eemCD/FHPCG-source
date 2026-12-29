@@ -4,7 +4,7 @@ Một '''Grade''' đề cập đến hệ thống phân chia sức mạnh xếp 
 == Mô tả ==
 FHPC Guide chỉ định cấp cho thuật sư của họ để đánh giá sức mạnh của họ tăng dần từ Cấp 4 đến Cấp 1. Chú thuật sư thường bắt đầu từ Cấp 4 khi nhập học, nhưng điều này còn phụ thuộc vào kinh nghiệm.
 
-[[Chú Nguyền Sư|Nguyền Hồn]] được xếp hạng trên một thang điểm tương tự nhưng không chính xác hoàn toàn. Thượng tầng có thể rất khắt khe khi xếp hạng Nguyền Hồn. Sự khác biệt rõ rệt giữa một Nguyền Hồn grade 2 và một Nguyền Hồn semi-grade 1 là liệu nó có khả năng sử dụng thuật thức hay không. Các thuật sư dự định sẽ được nhận các nhiệm vụ liên quan đến Nguyền Hồn cùng cấp độ với họ. Một thuật sư grade 2 sẽ có thể đánh bại Nguyền Hồn cấp 2 nhờ vào trình độ kỹ năng của họ tiệm cận với sức mạnh của Nguyền Hồn grade 1.
+[[Wiki's Language|Nguyền Hồn]] được xếp hạng trên một thang điểm tương tự nhưng không chính xác hoàn toàn. Thượng tầng có thể rất khắt khe khi xếp hạng Nguyền Hồn. Sự khác biệt rõ rệt giữa một Nguyền Hồn Grade 2 và một Nguyền Hồn Semi-Grade 1 là liệu nó có khả năng sử dụng thuật thức hay không. Các thuật sư dự định sẽ được nhận các nhiệm vụ liên quan đến Nguyền Hồn cùng cấp độ với họ. Một thuật sư Grade 2 sẽ có thể đánh bại Nguyền Hồn cấp 2 nhờ vào trình độ kỹ năng của họ tiệm cận với sức mạnh của Nguyền Hồn Grade 1.
 
 [[Chú Cụ]] cũng được phân loại từ cấp 1 đến cấp 4 dựa trên sức mạnh và hiệu lực. Cấp càng cao, càng có lợi thế trong trận chiến. Tất cả Chú cụ Special Grade, đều được yểm sẵn một thuật thức.
 
