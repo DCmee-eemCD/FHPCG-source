@@ -12,50 +12,50 @@ Cách dùng:
 |cap-4 = 
 }}
 </pre>
-</noinclude><includeonly><div class="inter-content">
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%; border-collapse:collapse;"
+</noinclude><includeonly><includeonly><div class="inter-content">
+{| class="wikitable mw-collapsible {{#if: {{{dac-cap|}}} | | mw-collapsed }}" style="width:100%; border-collapse:collapse;"
 ! style="border:2px solid #524a37; background:#b5a98b; text-align:left; padding:8px;" | Đặc Cấp
 |-
 |
 {{#if: {{{dac-cap|}}} | {{{dac-cap}}} | :''chưa có tài liệu'' }}
 |}
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%; border-collapse:collapse;"
+{| class="wikitable mw-collapsible {{#if: {{{cap-1|}}} | | mw-collapsed }}" style="width:100%; border-collapse:collapse;"
 ! style="border:2px solid #524a37; background:#b5a98b; text-align:left; padding:8px;" | Cấp 1
 |-
 |
 {{#if: {{{cap-1|}}} | {{{cap-1}}} | :''chưa có tài liệu'' }}
 |}
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%; border-collapse:collapse;"
+{| class="wikitable mw-collapsible {{#if: {{{tien-cap-1|}}} | | mw-collapsed }}" style="width:100%; border-collapse:collapse;"
 ! style="border:2px solid #524a37; background:#b5a98b; text-align:left; padding:8px;" | Tiền Cấp 1
 |-
 |
 {{#if: {{{tien-cap-1|}}} | {{{tien-cap-1}}} | :''chưa có tài liệu'' }}
 |}
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%; border-collapse:collapse;"
+{| class="wikitable mw-collapsible {{#if: {{{cap-2|}}} | | mw-collapsed }}" style="width:100%; border-collapse:collapse;"
 ! style="border:2px solid #524a37; background:#b5a98b; text-align:left; padding:8px;" | Cấp 2
 |-
 |
 {{#if: {{{cap-2|}}} | {{{cap-2}}} | :''chưa có tài liệu'' }}
 |}
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%; border-collapse:collapse;"
+{| class="wikitable mw-collapsible {{#if: {{{tien-cap-2|}}} | | mw-collapsed }}" style="width:100%; border-collapse:collapse;"
 ! style="border:2px solid #524a37; background:#b5a98b; text-align:left; padding:8px;" | Tiền Cấp 2
 |-
 |
 {{#if: {{{tien-cap-2|}}} | {{{tien-cap-2}}} | :''chưa có tài liệu'' }}
 |}
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%; border-collapse:collapse;"
+{| class="wikitable mw-collapsible {{#if: {{{cap-3|}}} | | mw-collapsed }}" style="width:100%; border-collapse:collapse;"
 ! style="border:2px solid #524a37; background:#b5a98b; text-align:left; padding:8px;" | Cấp 3
 |-
 |
 {{#if: {{{cap-3|}}} | {{{cap-3}}} | :''chưa có tài liệu'' }}
 |}
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%; border-collapse:collapse;"
+{| class="wikitable mw-collapsible {{#if: {{{cap-4|}}} | | mw-collapsed }}" style="width:100%; border-collapse:collapse;"
 ! style="border:2px solid #524a37; background:#b5a98b; text-align:left; padding:8px;" | Cấp 4
 |-
 |
 {{#if: {{{cap-4|}}} | {{{cap-4}}} | :''chưa có tài liệu'' }}
 |}
-</div></includeonly><noinclude>
+</div></includeonly></includeonly><noinclude>
 Example:
 {{DocsList
 |dac-cap = 
